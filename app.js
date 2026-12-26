@@ -52,7 +52,7 @@ const defaultData = {
     'My goal is simple: create useful, memorable digital experiences that help ideas stand out.'
   ],
   stats: [
-    ['Projects', '25+'],
+    ['Projects', '45+'],
     ['Clients', '15+'],
     ['Skills', '6+'],
     ['YouTube', '100+ videos']
@@ -60,7 +60,10 @@ const defaultData = {
   skills: [
     ['Graphic Design', 'Photoshop • Illustrator • Canva', 92, 'palette'],
     ['Video Editing', 'Premiere Pro • After Effects • CapCut', 88, 'video'],
-    ['Frontend Development', 'HTML • CSS • JavaScript • React', 86, 'code']
+    ['Frontend Development', 'HTML • CSS • JavaScript • React', 90, 'code'],
+    ['Mobile App Development', 'Android APK • PWA • Chart.js • Offline AI', 88, 'code'],
+    ['Arduino & ESP32 IoT', 'C++ • WebSockets • ESP-NOW • BLE', 90, 'rocket'],
+    ['Photography', 'Macro • Botanical • Heritage • Night Lights', 86, 'palette']
   ],
   projects: [
     // [title, shortDesc, category, tools, cover, fullDesc, gallery, liveUrl]
@@ -213,6 +216,259 @@ const defaultData = {
       '',
       'thumbnail5.png',
       ''
+    ],
+    // --- Application Design & Blogger ---
+    [
+      'Ultra-Modern Glassmorphism Blogger Template',
+      'A sleek, animated, fully responsive Blogger/Blogspot XML template with Glassmorphism UI, Bento Grid layout, and dark/light theme.',
+      'Frontend Web Development',
+      'Blogger XML • Glassmorphism • Bento Grid • Vanilla JS',
+      'blogger-template.webp',
+      'A premium Blogger/Blogspot template engineered with Glassmorphism aesthetics, a masonry-style Bento Grid feed, smart sticky header, reading progress bar, skeleton loading, parallax hero posts, and built-in JSON-LD Schema.org SEO with zero jQuery dependencies.',
+      'blogger-template.webp',
+      'https://github.com/sadeepas/-Ultra-Modern-Glassmorphism-Blogger-Template'
+    ],
+    [
+      'AI Blog Post Beautifier — Article Studio',
+      'An AI-assisted Blogger article designer that transforms raw drafts into richly formatted, responsive HTML blog posts.',
+      'Frontend Web Development',
+      'HTML5 • Tailwind CSS • AI Formatting • Blog Design',
+      'blogger-article-ai.webp',
+      'Built to streamline publishing on Blogger and custom blogs, AI Blog Post Beautifier converts plain article drafts into structured, visually engaging layouts with styled callouts, copy-ready rich text/HTML export, and instant live preview.',
+      'blogger-article-ai.webp',
+      ''
+    ],
+    [
+      'SADEEPA TECH Email Outreach Studio',
+      'Interactive email body design studio for crafting high-converting YouTube thumbnail outreach emails with live desktop/mobile preview.',
+      'Frontend Web Development',
+      'Email HTML • Responsive Design • Outreach Studio',
+      'email-outreach.webp',
+      'A dedicated HTML email body design & outreach studio supporting YouTube Obsidian and Clean Bright themes, Google Drive image link auto-conversion, live desktop/mobile email preview, and one-click Gmail/Outlook rich copy or raw HTML export.',
+      'email-outreach.webp',
+      ''
+    ],
+    [
+      'Image Studio Pro — Compressor Toolkit',
+      '100% client-side browser image compressor, resizer, cropper, watermarker, and format converter with zero server uploads.',
+      'Frontend Web Development',
+      'HTML5 Canvas • JavaScript • JSZip • Privacy-First',
+      'image-compressor.webp',
+      'An all-in-one browser image optimization studio featuring batch compression, target file size control, EXIF stripping, social media presets, geometric transforms, and ZIP bundling—processing everything locally for complete privacy.',
+      'image-compressor.webp',
+      'https://github.com/sadeepas/Web-Image-Compressor-Toolkit'
+    ],
+    [
+      'AI Background Changer',
+      'Client-side web application using Gemini Flash to replace and reimagine image backgrounds from natural language prompts.',
+      'Frontend Web Development',
+      'HTML5 • Gemini AI • Image Editing • JavaScript',
+      'ai-bg-changer.webp',
+      'A clean, intuitive web tool enabling creators to upload product or portrait photos and describe a new scene background using generative AI prompts right from the browser.',
+      'ai-bg-changer.webp',
+      'https://github.com/sadeepas/ai-background-changer'
+    ],
+    [
+      'Magic AI Eraser — Watermark Remover',
+      'Browser-based canvas studio powered by Fabric.js for brushing out unwanted watermarks and batch-exporting clean images.',
+      'Frontend Web Development',
+      'Fabric.js • Canvas • JSZip • Web Tool',
+      'watermark-eraser.webp',
+      'An interactive HTML5 canvas retouching application allowing multi-file queuing, adjustable brush masking, instant undo/reset, and batch ZIP download for cleaned assets.',
+      'watermark-eraser.webp',
+      ''
+    ],
+    [
+      'Nexus Home OS v6.0 — Smart Home UI',
+      'Futuristic smart environment dashboard with climate telemetry, energy analytics, scene presets, and voice assistant UI.',
+      'Frontend Web Development',
+      'Tailwind CSS • Chart.js • Space Grotesk • Dashboard UI',
+      'nexus-smarthome.webp',
+      'A modern smart-home control center interface showcasing room climate cards, live wattage tracking, lighting controls, security status, and scene presets (Morning, Leaving, Cinema, Sleep).',
+      'nexus-smarthome.webp',
+      ''
+    ],
+    // --- Mobile Applications (Android APKs & PWAs) ---
+    [
+      'FocusOS 15.0 — Companion Mobile App',
+      'Android APK & web command center that syncs with the ESP32-C3 Focus Clock for Pomodoro analytics, goals, and AI coaching.',
+      'Mobile Applications',
+      'Android APK • PWA • ESP32 Sync • Analytics',
+      'focusos-app.webp',
+      'FocusOS 15.0 pairs seamlessly with the ESP32-C3 Focus Master hardware clock over Wi-Fi. It tracks focus/rest streaks, study timelines, XP rank levels, daily goals, CSV/JSON/PDF exports, and includes an AI assistant proxy.',
+      'focusos-app.webp | focus-ui-render.webp | focus-ui-screens-1.webp | focus-hw-01.webp',
+      ''
+    ],
+    [
+      'KitchenAI V12.3 — Smart Cooking OS',
+      'Offline-first AI kitchen management Android app with OCR receipt scanning, pantry stock alerts, budget forecasting, and voice cook mode.',
+      'Mobile Applications',
+      'Android APK • OCR • Voice Cook Mode • Chart.js',
+      'kitchenai-v12.webp',
+      'Built as an all-in-one smart kitchen operating system tailored for Sri Lankan households and global users. Features pantry inventory tracking, grocery bill OCR scanning, AI recipe generation, market price comparisons, and hands-free Cook Mode.',
+      'kitchenai-v12.webp | kitchenai-mobile.webp',
+      'https://github.com/sadeepas/Smart-Kitchen-AI-Ultimate-V10.5-'
+    ],
+    [
+      'Smart Kitchen — Mobile Edition',
+      'Streamlined mobile-first cooking & pantry companion packaged as an Android APK with guided onboarding and quick shopping lists.',
+      'Mobile Applications',
+      'Android APK • Tesseract OCR • jsPDF • Tailwind',
+      'kitchenai-mobile.webp',
+      'A fast, lightweight mobile edition of Smart Kitchen optimized for touchscreens, supporting family dietary profiles, instant recipe discovery, and PDF grocery reports.',
+      'kitchenai-mobile.webp',
+      ''
+    ],
+    [
+      'AuraGold 2.0 — Gold Price & AI Forecast',
+      'Android app & analytics dashboard tracking CBSL/market 18K–24K gold prices with 7-day statistical AI forecasting.',
+      'Mobile Applications',
+      'Android APK • Chart.js • PapaParse • Forecasting',
+      'auragold.webp',
+      'AuraGold 2.0 analyzes 2,000+ days of Sri Lankan gold market history, calculates 24K/22K/21K/18K pawn values, visualizes 30-day trends, and generates statistical 7-day risk & price forecasts with PDF export.',
+      'auragold.webp',
+      ''
+    ],
+    [
+      'FinTrack Pro — LKR Finance Tracker',
+      'Modern Sri Lankan Rupee (LKR) personal finance Android app for net worth tracking, expense categories, and PDF statements.',
+      'Mobile Applications',
+      'Android APK • LKR Finance • jsPDF • Analytics',
+      'fintrack-pro.webp',
+      'FinTrack Pro brings clean financial clarity with real-time net worth cards, income vs. expense vs. savings breakdowns, interactive trend charts, dark/light theme support, and instant PDF statement generation.',
+      'fintrack-pro.webp',
+      ''
+    ],
+    [
+      'NutriTrack 6.0 — AI Meal Matrix',
+      'Bilingual (English/Sinhala) nutrition & meal tracking Android app with Sri Lankan curry auto-ingredients and macro diagnostics.',
+      'Mobile Applications',
+      'Android APK • Bilingual EN/SI • Macro Analytics • Eco-Score',
+      'nutritrack.webp',
+      'NutriTrack 6.0 features a bilingual English/Sinhala food ingredient matrix, smart autocomplete, automatic Sri Lankan curry spice scaling, timeline editing, predictive nutrition trends, and PNG/CSV/PDF reporting.',
+      'nutritrack.webp',
+      'https://github.com/sadeepas/NutriTrack-AI-Matrix-'
+    ],
+    [
+      'Nexus Zenith 3.0 — Mission Task OS',
+      'Sci-fi Glassmorphism task & habit operating system packaged for Android with critical mission filters and focus-hour tracking.',
+      'Mobile Applications',
+      'Android APK • Glassmorphism • Task OS • Gamified',
+      'nexus-zenith.webp',
+      'Nexus Zenith 3.0 transforms daily to-do lists into tactical missions with priority levels, sub-step checklists, Markdown strategic notes, focus hour metrics, and shareable snapshot exports.',
+      'nexus-zenith.webp',
+      'https://github.com/sadeepas/-Nexus-Zenith-task-management'
+    ],
+    [
+      'EduTrack 1.5 — Class Fee Manager',
+      'Student & educator Android app for tracking tuition classes, monthly fee payments, calendars, and PDF/JSON backups.',
+      'Mobile Applications',
+      'Android APK • Fee Analytics • Chart.js • jsPDF',
+      'edutrack.webp',
+      'EduTrack 1.5 helps students, parents, and tutors track active classes, monthly and annual spending in LKR, payment calendars, and printable fee histories.',
+      'edutrack.webp',
+      'https://github.com/sadeepas/EduTrack-Modern-Class-Fee-Manager'
+    ],
+    [
+      'Collagify 2.0 — Photo Collage Studio',
+      'Feature-rich mobile & web photo collage maker Android app with multi-ratio canvases, custom frames, filters, and HD export.',
+      'Mobile Applications',
+      'Android APK • Canvas Studio • Photo Layouts',
+      'collagify.webp',
+      'Collagify 2.0 lets users arrange high-resolution photos into 1:1, 4:5, 9:16, and 16:9 templates with drag-to-reposition frames, typography overlays, filters, and instant collage rendering.',
+      'collagify.webp | collagify-sample-1.webp | collagify-sample-2.webp',
+      ''
+    ],
+    // --- Arduino & ESP32 Electronics Projects ---
+    [
+      'ESP32 Smart Car & Project Phoenix (2WD)',
+      'WiFi & WebSocket-controlled ESP32/ESP32-C3 robot cars with ultrasonic autopilot, LED patterns, battery telemetry, and OTA updates.',
+      'Arduino & ESP32',
+      'ESP32-C3 • L298N • HC-SR04 • WebSockets • OTA',
+      'car-photo-07.webp',
+      'Combines my custom ESP32 Smart Car Controller and Project Phoenix (ESP32-C3 SuperMini 2WD). Features dual virtual joysticks, a 1.5s dead-man safety watchdog, ultrasonic obstacle avoidance, predefined movement patterns (Square, ZigZag, Spin, Circle), 4-LED police/chase effects, battery ADC monitoring, NVS Wi-Fi persistence, and wireless browser OTA firmware updates.',
+      'car-photo-07.webp | car-photo-01.webp | car-photo-02.webp | car-photo-03.webp | car-photo-04.webp | car-photo-05.webp | car-photo-06.webp | car-photo-08.webp | car-photo-09.webp | car-photo-10.webp | car-photo-11.webp | diag-esp32-car.webp | esp32-c3-pinout.webp',
+      'https://github.com/sadeepas/ESP32-Smart-Car-Controller'
+    ],
+    [
+      'FocusOS / Focus Master Hardware Clock',
+      'ESP32-C3 SuperMini smart desk clock with ST7735 color TFT, tactile navigation, buzzer alarms, and full FocusOS app sync.',
+      'Arduino & ESP32',
+      'ESP32-C3 • ST7735 TFT • SPI • NTP • C++',
+      'focus-ui-render.webp',
+      'A physical productivity desk device running custom FocusOS v11.2 firmware on an ESP32-C3 SuperMini with a 1.8" ST7735 TFT display (plus SSD1306 OLED variant). Features Focus/Rest Pomodoro rings, 3-button tactile navigation, buzzer alarms, NVS session logging, and Wi-Fi sync with the FocusOS 15.0 Android companion app.',
+      'focus-ui-render.webp | focus-hw-06.webp | focus-hw-03.webp | focus-hw-01.webp | focus-hw-02.webp | focus-hw-04.webp | focus-hw-05.webp | focus-hw-07.webp | focus-hw-08.webp | focus-ui-screens-1.webp | focus-ui-screens-2.webp | focus-concept-menu.webp | focus-concept-timeline.webp | diag-focus-clock.webp | esp32-c3-pinout.webp | focusos-app.webp',
+      ''
+    ],
+    [
+      'YETI — ESP32-C3 Desktop Robot Buddy',
+      'Tiny OLED desk pet with animated RoboEyes, moods, weather ticker, persistent emotional memory, sass, and Wi-Fi WebUI.',
+      'Arduino & ESP32',
+      'ESP32-C3 • SSD1306 OLED • RoboEyes • WebUI',
+      'yeti-dashboard.webp',
+      'YETI (v1.7.4) is an expressive desktop companion powered by an ESP32-C3 SuperMini and 128x64 I2C OLED display. Using FluxGarage RoboEyes, it reacts to motion, displays weather/time tickers, maintains persistent emotional memory and grudge levels in flash, and serves a mobile-friendly WebUI + offline simulator.',
+      'yeti-dashboard.webp | diag-yeti-pet.webp | esp32-c3-pinout.webp',
+      ''
+    ],
+    [
+      'Arduino Smart Hand-Following Robot',
+      'Autonomous C++ Arduino rover using dual IR sensors, an HC-SR04 ultrasonic sensor, and an SG90 servo head to track hands safely.',
+      'Arduino & ESP32',
+      'Arduino Uno • C++ OOP • HC-SR04 • IR • SG90 Servo',
+      'diag-human-robot.webp',
+      'Built with object-oriented Arduino C++ (`class Robot`), this autonomous rover detects left/right hand movement via dual IR proximity sensors on A0/A1, sweeps its ultrasonic servo head on startup, and maintains a safe 10–30 cm following distance with automatic collision-reverse protection.',
+      'diag-human-robot.webp',
+      'https://github.com/sadeepas/Arduino-'
+    ],
+    [
+      'Universal Omni-Remote (ESP32 Web IR)',
+      'Glassmorphic browser remote hosted on ESP32 to control TVs & media devices via 940nm Infrared with auto code scanning.',
+      'Arduino & ESP32',
+      'ESP32 • IRremoteESP8266 • AsyncWebServer • 940nm IR',
+      'omni-remote-ui.webp',
+      'No mobile app required—Universal Omni-Remote hosts a responsive Glassmorphism UI directly on an ESP32. Supports Samsung, LG, Sony, Panasonic, Philips, TCL, and NEC protocols, multi-room brand memory, mobile haptic feedback, and an automated power-code scanner.',
+      'omni-remote-ui.webp | diag-omni-remote.webp',
+      'https://github.com/sadeepas/Universal-Omni-Remote-ESP32-Web-IR-Controller-'
+    ],
+    [
+      'ESP32 Gesture-Controlled 4WD Car',
+      'Hand-tilt MPU6050 glove controller paired via low-latency ESP-NOW with a 4WD car and live WebSocket telemetry charts.',
+      'Arduino & ESP32',
+      '2x ESP32 • MPU6050 • ESP-NOW • WebSockets • L293D',
+      'diag-gesture-car.webp',
+      'Dual-mode 4WD robot car combining a wearable ESP32 + MPU6050 gyroscope hand controller over ESP-NOW with a real-time WebSocket command dashboard featuring virtual joysticks, E-STOP, autopilot, and live speed/battery/obstacle charts.',
+      'diag-gesture-car.webp | car-photo-03.webp',
+      'https://github.com/sadeepas/ESP32-Gesture-Controlled-Car'
+    ],
+    [
+      'ESP32 4-Axis Robot Arm & Glove Suite',
+      'PCA9685 4-axis robotic arm controlled by both an ESP-NOW flex-sensor wearable glove and a WebSocket motion sequencer.',
+      'Arduino & ESP32',
+      'ESP32 • PCA9685 • ESP-NOW • Flex Sensor • JSON',
+      'diag-robot-arm.webp',
+      'A complete mechatronics control suite featuring 4 smooth I2C servo axes via PCA9685, real-time gripper mirroring from an ESP-NOW flex-sensor glove, and a browser command center with virtual joystick, joint sliders, and JSON motion sequence export/import.',
+      'diag-robot-arm.webp',
+      'https://github.com/sadeepas/ESP32-Robot-Arm-Web-Glove-Control'
+    ],
+    [
+      'Elite RC Telemetry Dashboard (Web BLE)',
+      'Single-file Web Bluetooth telemetry suite plotting live RC velocity, acceleration, G-force, lap splits, and physics demo mode.',
+      'Arduino & ESP32',
+      'ESP32 • Web Bluetooth • Chart.js • Telemetry',
+      'car-photo-08.webp',
+      'Streams real-time vehicle performance telemetry over Web Bluetooth (BLE) to a responsive Chart.js dashboard with live Throttle/Steering/G-Force gauges, lap timing, session save/load, CSV/PNG export, and an interactive WASD physics simulator.',
+      'car-photo-08.webp | diag-esp32-car.webp',
+      'https://github.com/sadeepas/Elite-RC-Telemetry-Dashboard'
+    ],
+    [
+      'ESP32 IoT Automation & Assistive Suite',
+      'Six open-source hardware systems: Aegis Fire Alarm (BLE), SmartWater Pro, Auto Pump Monitor, Aura RGB Lights, Touchless Bin & Smart Blind Cane.',
+      'Arduino & ESP32',
+      'ESP32 • NimBLE • FastLED • HC-SR04 • WebSockets',
+      'diag-iot-suite.webp',
+      'A collection of 6 practical ESP32 IoT and assistive electronics builds on GitHub: Aegis Sentinel BLE Fire Alarm, SmartWater Pro BLE Plant Irrigation, Ultrasonic Water Tank & Pump Controller with dry-run protection, Aura 6-Zone WS2812B RGB Controller, Touchless Smart Dustbin, and Ultrasonic Vibration Cane for the visually impaired.',
+      'diag-iot-suite.webp',
+      'https://github.com/sadeepas/Aegis-Sentinel---IoT-Fire-Control-application-'
     ]
   ],
   services: [
@@ -341,10 +597,24 @@ const PORTFOLIO_CATEGORIES = [
   },
   {
     id: 'frontend',
-    title: 'Frontend Web Development',
+    title: 'Web & Application Design',
     image: 'main front end web development photo.png',
-    description: 'Responsive websites, event experiences and utility web apps built with modern frontend code.',
-    stat: '5 live projects'
+    description: 'Responsive websites, Glassmorphism Blogger template, AI article designer, email outreach studio and web tools.',
+    stat: '12 live & UI projects'
+  },
+  {
+    id: 'mobile',
+    title: 'Mobile Applications',
+    image: 'focusos-app.webp',
+    description: 'Android APKs & offline-first PWAs spanning AI cooking, LKR finance, nutrition, gold forecasting and task OS.',
+    stat: '9 mobile apps'
+  },
+  {
+    id: 'electronics',
+    title: 'Arduino & ESP32 Projects',
+    image: 'car-photo-07.webp',
+    description: 'ESP32 WiFi RC cars, FocusOS TFT desk clock, YETI desk pet, robotics, wiring schematics and open-source firmware.',
+    stat: '9 hardware builds'
   },
   {
     id: 'video',
@@ -352,8 +622,276 @@ const PORTFOLIO_CATEGORIES = [
     image: 'MAIN VIDEO EDITING SERVISES.png',
     description: 'Channel branding, cinematic edits, trailer cuts and sound-design-led video storytelling.',
     stat: '2 featured channels'
+  },
+  {
+    id: 'photography',
+    title: 'Photography Project',
+    image: 'photo-01-white-orchid-dew.webp',
+    description: 'Macro insects, orchids & tropical blooms, Sri Lankan heritage landmarks and illuminated festival nights.',
+    stat: '4 collections • 32 photos'
   }
 ];
+
+const HOBBIES_CARDS = [
+  {
+    tab: 'electronics',
+    badgeLeft: 'HOBBY 01 · HARDWARE',
+    badgeRight: '9+ BUILDS · SCHEMATICS & CODE',
+    image: 'car-photo-07.webp',
+    title: 'My Electronics Projects',
+    description: 'Hands-on Arduino & ESP32 builds including Wi-Fi robot cars, the FocusOS TFT study clock, YETI OLED desk pet, gesture/glove robotics, universal IR remote, and BLE IoT systems—complete with photos, circuit pinouts, and firmware.',
+    highlights: ['ESP32-C3 & Arduino', 'Robotics & Cars', 'Wiring Diagrams', 'GitHub Firmware'],
+    cta: 'Explore Electronics Projects'
+  },
+  {
+    tab: 'photography',
+    badgeLeft: 'HOBBY 02 · VISUALS',
+    badgeRight: '4 GALLERIES · 32 PHOTOS',
+    image: 'photo-01-white-orchid-dew.webp',
+    title: 'Photography Project',
+    description: 'Capturing nature up close—macro portraits of bees, butterflies, moths and mantises, rain-kissed orchids and tropical flora, Sri Lankan heritage architecture, waterfalls, and vibrant Vesak night lights.',
+    highlights: ['Macro & Insects', 'Orchids & Flora', 'Heritage & Landscapes', 'Night Festivals'],
+    cta: 'Open Photography Gallery'
+  }
+];
+
+const PHOTOGRAPHY_COLLECTIONS = [
+  {
+    title: 'Macro & Insect World',
+    tag: 'Macro',
+    description: 'Extreme close-up portraits of honeybees, iridescent butterflies, moths, katydids, jumping spiders, and bark mantises.',
+    images: [
+      'photo-03-honeybee-macro.webp',
+      'photo-04-honeybee-portrait.webp',
+      'photo-05-moth-macro.webp',
+      'photo-06-katydid-macro.webp',
+      'photo-07-butterfly-wings.webp',
+      'photo-08-butterfly-macro.webp',
+      'photo-09-grasshopper-macro.webp',
+      'photo-10-jumping-spider.webp',
+      'photo-11-bark-mantis.webp'
+    ]
+  },
+  {
+    title: 'Botanical & Orchid Macro',
+    tag: 'Botanical',
+    description: 'Dew-covered white orchids, vibrant Cattleya & Dendrobium blooms, butterfly pea, heliconia, cosmos, and tropical foliage.',
+    images: [
+      'photo-01-white-orchid-dew.webp',
+      'photo-02-cattleya-orchid.webp',
+      'photo-12-white-pinwheel.webp',
+      'photo-13-orange-cascade.webp',
+      'photo-14-crimson-chrysanthemum.webp',
+      'photo-15-scarlet-bloom.webp',
+      'photo-16-golden-cosmos.webp',
+      'photo-17-yellow-bloom.webp',
+      'photo-18-croton-foliage.webp',
+      'photo-19-blue-butterfly-pea.webp',
+      'photo-20-heliconia-exotic.webp',
+      'photo-21-violet-dendrobium.webp',
+      'photo-22-coral-rose.webp',
+      'photo-23-pink-rain-lily.webp'
+    ]
+  },
+  {
+    title: 'Sri Lankan Heritage & Landscapes',
+    tag: 'Landscape',
+    description: 'Ancient stupas and stone ponds of Anuradhapura, cascading forest waterfalls, misty emerald valleys, and coastal dusk.',
+    images: [
+      'photo-29-stupa-lotus.webp',
+      'photo-30-kuttam-pokuna.webp',
+      'photo-31-samadhi-statue.webp',
+      'photo-24-forest-stream.webp',
+      'photo-25-waterfall-cascade.webp',
+      'photo-26-dusk-shoreline.webp',
+      'photo-32-emerald-valley.webp'
+    ]
+  },
+  {
+    title: 'Night & Festival Lights',
+    tag: 'Night',
+    description: 'Illuminated Sri Lankan Vesak/Poson Thorana pandols and handcrafted festival lanterns glowing against the night sky.',
+    images: [
+      'photo-27-thorana-lights.webp',
+      'photo-28-vesak-lantern.webp'
+    ]
+  }
+];
+
+// Hardware pinouts, sanitized source code snippets & secondary GitHub links for Modal view
+const PROJECT_TECH_DETAILS = {
+  'ESP32 Smart Car & Project Phoenix (2WD)': {
+    platform: 'ESP32 / ESP32-C3 SuperMini · C++',
+    extraLinks: [
+      ['Project Phoenix (ESP32-C3)', 'https://github.com/sadeepas/Project-Phoenix-ESP32-C3-2WD-WiFi-Car'],
+      ['ESP32 Smart Car Controller', 'https://github.com/sadeepas/ESP32-Smart-Car-Controller']
+    ],
+    pinout: [
+      ['Left Motor IN1 / IN2', 'GPIO 2 / GPIO 3', 'L298N PWM Forward / Reverse'],
+      ['Right Motor IN3 / IN4', 'GPIO 6 / GPIO 7', 'L298N PWM Differential Steer'],
+      ['Front Headlights 1 & 2', 'GPIO 0 / GPIO 1', 'Active HIGH LEDs'],
+      ['Rear Tail / Brake LEDs', 'GPIO 4 / GPIO 5', 'Chase, Blink & Brake Effects'],
+      ['Ultrasonic TRIG / ECHO', 'GPIO 9 / GPIO 10', 'HC-SR04 Safe-Stop (25 cm)'],
+      ['Battery Voltage ADC', 'GPIO 8', 'Live Li-ion % Telemetry']
+    ],
+    codeTitle: '2w_car_2.ino — Pinout & Safe-Drive Loop (Sanitized)',
+    code: `#include <WiFi.h>
+#include <WebServer.h>
+#include <Update.h>
+
+#define IN1 2
+#define IN2 3
+#define IN3 6
+#define IN4 7
+#define FRONT_LED1 0
+#define FRONT_LED2 1
+#define BACK_LED1  4
+#define BACK_LED2  5
+#define TRIG_PIN   9
+#define ECHO_PIN   10
+#define BATTERY_PIN 8
+
+const char* ap_ssid = "ESP32-Car";
+int leftSpeed = 180, rightSpeed = 180, safeDistance = 25;
+bool autoPilot = false, ultrasonicOn = true;
+
+long getDistance() {
+  digitalWrite(TRIG_PIN, LOW); delayMicroseconds(2);
+  digitalWrite(TRIG_PIN, HIGH); delayMicroseconds(10);
+  digitalWrite(TRIG_PIN, LOW);
+  long dur = pulseIn(ECHO_PIN, HIGH, 25000);
+  return dur ? (dur * 0.034 / 2) : 999;
+}`
+  },
+  'FocusOS / Focus Master Hardware Clock': {
+    platform: 'ESP32-C3 SuperMini · ST7735 TFT + Android App',
+    extraLinks: [
+      ['FocusOS Companion App', 'focusos-app.webp']
+    ],
+    pinout: [
+      ['ST7735 CS / DC / RST', 'GPIO 1 / GPIO 9 / GPIO 10', 'SPI TFT Control Lines'],
+      ['ST7735 MOSI / SCLK / BL', 'GPIO 7 / GPIO 6 / GPIO 0', 'SPI Data & PWM Backlight'],
+      ['Buttons UP / SEL / DOWN', 'GPIO 4 / GPIO 2 / GPIO 3', 'OneButton Tactile Navigation'],
+      ['Active Buzzer', 'GPIO 5', 'Focus / Rest / Alarm Chimes'],
+      ['Status / Flash LED', 'GPIO 8', 'Activity & Flashlight PWM']
+    ],
+    codeTitle: 'ui_news.ino — FocusOS v11.2 Hardware Config (Sanitized)',
+    code: `#include <Adafruit_GFX.h>
+#include <Adafruit_ST7735.h>
+#include <WiFi.h>
+#include <WebServer.h>
+#include <OneButton.h>
+#include <Preferences.h>
+
+#define TFT_CS   1
+#define TFT_DC   9
+#define TFT_RST  10
+#define TFT_MOSI 7
+#define TFT_SCLK 6
+#define TFT_BL   0
+
+#define BTN_UP_PIN  4
+#define BTN_SEL_PIN 2
+#define BTN_DN_PIN  3
+#define BUZZER      5
+#define LED_PIN     8
+
+String firmwareVersion = "FocusOS-v11.2";
+const char* ap_ssid = "FocusOS_AP";
+long countUpFocusLimit = 25 * 60;
+long countUpRestLimit  = 10 * 60;`
+  },
+  'YETI — ESP32-C3 Desktop Robot Buddy': {
+    platform: 'ESP32-C3 · SSD1306 128×64 OLED · v1.7.4',
+    pinout: [
+      ['OLED SDA', 'GPIO 8 (I2C)', 'SSD1306 0x3C Data'],
+      ['OLED SCL', 'GPIO 9 (I2C)', 'SSD1306 0x3C Clock'],
+      ['Power Rail', '3.3V / GND', 'Common Ground & Logic'],
+      ['Face Engine', 'RoboEyes', 'Moods, Blink, Sass & Sleep Mode']
+    ],
+    codeTitle: 'YETI v1.7.4 — Mood & OLED Companion Architecture',
+    code: `// YETI Desktop Companion — ESP32-C3 + SSD1306 128x64 I2C OLED
+// Features: FluxGarage RoboEyes, Wi-Fi WebUI, NTP & Weather Ticker,
+// Persistent Emotional Memory / Grudge State in NVS, Scheduled Sleep.
+
+#define OLED_ADDR 0x3C
+#define SCREEN_W  128
+#define SCREEN_H  64
+// Mood profiles: normal | happy | angry | tired | suspicious | sass`
+  },
+  'Arduino Smart Hand-Following Robot': {
+    platform: 'Arduino Uno / Nano · OOP C++',
+    pinout: [
+      ['HC-SR04 TRIG / ECHO', 'D2 / D3', 'Distance Control (10–30 cm)'],
+      ['Left Motor IN1 / IN2', 'D4 / D5', 'L298N Left Channel'],
+      ['Right Motor IN3 / IN4', 'D6 / D7', 'L298N Right Channel'],
+      ['SG90 Head Servo', 'D9 (PWM)', 'Startup Ultrasonic Sweep'],
+      ['Left / Right IR Sensors', 'A0 / A1', 'Directional Hand Tracking']
+    ],
+    codeTitle: 'human_following_robot.cpp — OOP Robot Class',
+    code: `#include <Servo.h>
+
+class Robot {
+private:
+  int ultrasonicTriggerPin = 2, ultrasonicEchoPin = 3;
+  int servoPin = 9;
+  int leftMotor1 = 4, leftMotor2 = 5;
+  int rightMotor1 = 6, rightMotor2 = 7;
+  int leftIRPin = A0, rightIRPin = A1;
+  Servo servo;
+public:
+  int measureDistance() {
+    digitalWrite(ultrasonicTriggerPin, LOW); delayMicroseconds(2);
+    digitalWrite(ultrasonicTriggerPin, HIGH); delayMicroseconds(10);
+    digitalWrite(ultrasonicTriggerPin, LOW);
+    return pulseIn(ultrasonicEchoPin, HIGH) / 58;
+  }
+};`
+  },
+  'Universal Omni-Remote (ESP32 Web IR)': {
+    platform: 'ESP32 · AsyncWebServer + IRremoteESP8266',
+    pinout: [
+      ['940nm IR LED Anode (+)', 'GPIO 4', '38 kHz Modulated IR Burst'],
+      ['NPN Driver (2N2222)', 'Base via 220Ω', 'High-Range IR Amplification'],
+      ['Hosted Web UI', 'SPIFFS / Flash', 'Glassmorphic Browser Remote']
+    ]
+  },
+  'ESP32 Gesture-Controlled 4WD Car': {
+    platform: '2× ESP32 DevKit · MPU6050 + ESP-NOW + WS',
+    pinout: [
+      ['Glove MPU6050 SDA / SCL', 'GPIO 21 / 22', 'Hand Pitch & Roll Sensing'],
+      ['Glove -> Car Link', 'ESP-NOW', 'Ultra-Low-Latency Peer Control'],
+      ['Car Motor Driver', 'L293D Shield', '4WD Forward, Turn & E-STOP']
+    ]
+  },
+  'ESP32 4-Axis Robot Arm & Glove Suite': {
+    platform: '2× ESP32 + PCA9685 · ESP-NOW + WebSocket',
+    pinout: [
+      ['PCA9685 SDA / SCL', 'GPIO 21 / 22', 'I2C 16-Channel Servo Driver'],
+      ['Arm Servos (Base..Grip)', 'Channels 0–3', 'Smooth 12-bit PWM Joint Control'],
+      ['Glove Flex Sensor', 'ADC Pin', 'ESP-NOW Gripper Control']
+    ]
+  },
+  'ESP32 IoT Automation & Assistive Suite': {
+    platform: '6 Open-Source ESP32 Systems · BLE / WS / Sensors',
+    extraLinks: [
+      ['Aegis Sentinel (BLE Fire)', 'https://github.com/sadeepas/Aegis-Sentinel---IoT-Fire-Control-application-'],
+      ['SmartWater Pro (BLE)', 'https://github.com/sadeepas/SmartWater-Pro-water-supply-application-'],
+      ['Auto Water Pump Monitor', 'https://github.com/sadeepas/Smart-Water-Monitor-AND-Automatic-Pump-Controller'],
+      ['Aura RGB Lights (WS2812B)', 'https://github.com/sadeepas/Aura-Lights---Advanced-RGB-LED-Control-System'],
+      ['Touchless Smart Dustbin', 'https://github.com/sadeepas/-ESP32-Touchless-Smart-Dustbin-'],
+      ['Smart Cane (Ultrasonic)', 'https://github.com/sadeepas/smart-cane-for-blind-people-s-']
+    ],
+    pinout: [
+      ['Aegis Fire (Flame / Temp)', 'GPIO 34 / 35', 'NimBLE 2.x Fire Alarm + Buzzer 25'],
+      ['SmartWater Soil / Pump', 'GPIO 34 / 26', 'BLE Auto Plant Irrigation'],
+      ['Pump Monitor TRIG / ECHO', 'GPIO 5 / 18', 'Tank Level + Relay GPIO 2'],
+      ['Aura RGB Data', 'GPIO 16', 'FastLED 6×60 WS2812B Zones'],
+      ['Touchless Dustbin Servo', 'GPIO 15', 'HC-SR04 Lid Open (<20 cm, 5s)'],
+      ['Smart Cane Vib / Buzzer', 'GPIO 15 / 4', 'Haptic + Audio Alert (<100 cm)']
+    ]
+  }
+};
 
 const GRAPHIC_COLLECTIONS = [
   {
@@ -474,7 +1012,10 @@ const COMPARISONS = [
 const SKILL_EXTRAS = {
   'Graphic Design': ['Logo & Branding', 'YouTube Thumbnails', 'T-Shirt & Merch', 'Social Media Design'],
   'Video Editing': ['Video Editing', 'Motion Graphics', 'Titles & Captions', 'Sound Design'],
-  'Frontend Development': ['HTML, CSS & JS', 'React Interfaces', 'Responsive Design', 'Fast Experiences']
+  'Frontend Development': ['HTML, CSS & JS', 'Blogger & Email UI', 'AI Web Tools', 'Responsive Design'],
+  'Mobile App Development': ['9 Android APKs', 'Offline AI & OCR', 'LKR Finance Tools', 'Chart.js & PDF'],
+  'Arduino & ESP32 IoT': ['ESP32-C3 Cars', 'FocusOS TFT Clock', 'YETI Desk Pet', 'Schematics & Code'],
+  'Photography': ['Macro Insects', 'Orchids & Flora', 'Heritage Sites', 'Night Festivals']
 };
 
 const PACKAGES = [
@@ -527,8 +1068,8 @@ function loadRuntimeData() {
       }
     : JSON.parse(JSON.stringify(defaultData));
 
-  // Respect v2 saves from Portfolio Studio without overwriting user edits/deletions
-  if (saved && Number(saved.schemaVersion) >= 2) {
+  // Respect v3+ saves from Portfolio Studio without overwriting user edits/deletions
+  if (saved && Number(saved.schemaVersion) >= 3) {
     d.profileImage = d.profileImage || 'sadeepa-profile.png';
     d.contact.email = safeEmail(d.contact.email);
     if (!Array.isArray(d.skills)) d.skills = defaultData.skills;
@@ -536,6 +1077,15 @@ function loadRuntimeData() {
     if (!Array.isArray(d.services)) d.services = defaultData.services;
     if (!Array.isArray(d.timeline)) d.timeline = defaultData.timeline;
     return d;
+  }
+
+  // Upgrade older v1/v2 localStorage caches by merging newly added default skills & projects
+  if (saved && Number(saved.schemaVersion) >= 2) {
+    const existingSkills = new Set((d.skills || []).map((s) => s[0]));
+    defaultData.skills.forEach((s) => { if (!existingSkills.has(s[0])) d.skills.push(s); });
+    const existingProjs = new Set((d.projects || []).map((p) => p[0]));
+    defaultData.projects.forEach((p) => { if (!existingProjs.has(p[0])) d.projects.push(p); });
+    d.stats = defaultData.stats;
   }
 
   // Normalize image & URL integrity for older localStorage backups
@@ -757,6 +1307,8 @@ function renderHeroAndAbout() {
 
 function renderPortfolioTabs() {
   const webCount = data.projects.filter((p) => p[2] === 'Frontend Web Development').length;
+  const mobileCount = data.projects.filter((p) => p[2] === 'Mobile Applications').length;
+  const elecCount = data.projects.filter((p) => p[2] === 'Arduino & ESP32').length;
   const videoCount = data.projects.filter((p) => p[2] === 'Video Editing').length;
   const caseCount = data.projects.filter((p) => ['Logo Design', 'YouTube Thumbnail Design'].includes(p[2])).length;
 
@@ -764,8 +1316,11 @@ function renderPortfolioTabs() {
     ['overview', 'All Work', ''],
     ['graphic', 'Graphic Design', String(GRAPHIC_COLLECTIONS.length)],
     ['cases', 'Case Studies', String(caseCount)],
-    ['frontend', 'Frontend Web', String(webCount)],
-    ['video', 'Video Editing', String(videoCount)]
+    ['frontend', 'Web & App Design', String(webCount)],
+    ['mobile', 'Mobile Apps', String(mobileCount)],
+    ['electronics', 'Arduino & ESP32', String(elecCount)],
+    ['video', 'Video Editing', String(videoCount)],
+    ['photography', 'Photography', String(PHOTOGRAPHY_COLLECTIONS.length)]
   ];
 
   $('portfolioTabs').innerHTML = tabs.map(([id, label, count]) =>
@@ -811,12 +1366,12 @@ function renderOverview() {
     </button>`).join('');
 
   const featuredTitles = [
+    'ESP32 Smart Car & Project Phoenix (2WD)',
+    'FocusOS / Focus Master Hardware Clock',
+    'FocusOS 15.0 — Companion Mobile App',
+    'Ultra-Modern Glassmorphism Blogger Template',
     'All-in-One Tools',
-    'Sadeepa Tech Landing Page',
-    'Modern Minimalist & Luxury Brand Identity Suite',
-    'MrBeast-Style CTR-Boosting YouTube Thumbnail',
-    'Sadeepa Tech — YouTube Channel',
-    'Science Day Innovative Website'
+    'Modern Minimalist & Luxury Brand Identity Suite'
   ];
   const featured = featuredTitles
     .map((t) => data.projects.findIndex((p) => p[0] === t))
@@ -855,6 +1410,63 @@ function renderGraphicCollections(query = '') {
     </article>`).join('');
   attachImageFallbacks($('projectsGrid'));
   observeReveals($('projectsGrid'));
+}
+
+function renderPhotographyCollections(query = '') {
+  const q = String(query || '').trim().toLowerCase();
+  const matches = PHOTOGRAPHY_COLLECTIONS
+    .map((col, idx) => ({ col, idx }))
+    .filter(({ col }) => !q || `${col.title} ${col.tag} ${col.description}`.toLowerCase().includes(q));
+
+  if (!matches.length) {
+    $('projectsGrid').innerHTML = '<div class="empty-state">No photography collections match that keyword. Try "Macro", "Orchid", or "Heritage".</div>';
+    return;
+  }
+
+  $('projectsGrid').innerHTML = matches.map(({ col, idx }) => `
+    <article class="project-card reveal" tabindex="0" role="button" data-open-photo-collection="${idx}">
+      <div class="project-media">
+        <img loading="lazy" src="${esc(webpSrc(col.images[0]))}" data-fallback="${esc(col.images[0])}" alt="${esc(col.title)} sample">
+        <span class="media-badge">${col.images.length} photo${col.images.length > 1 ? 's' : ''}</span>
+        <span class="media-badge media-badge-price">${esc(col.tag)}</span>
+      </div>
+      <div class="project-body">
+        <h3 class="project-title">${esc(col.title)}</h3>
+        <p class="project-desc">${esc(col.description)}</p>
+        <div class="project-footer">
+          <span class="tag">${esc(col.tag)}</span>
+          <span class="card-cta-inline">Open gallery →</span>
+        </div>
+      </div>
+    </article>`).join('');
+  attachImageFallbacks($('projectsGrid'));
+  observeReveals($('projectsGrid'));
+}
+
+function renderHobbies() {
+  const grid = $('hobbiesGrid');
+  if (!grid) return;
+  grid.innerHTML = HOBBIES_CARDS.map((h) => `
+    <button type="button" class="hobby-card reveal" data-switch-tab="${esc(h.tab)}">
+      <div class="hobby-media">
+        <img loading="lazy" src="${esc(webpSrc(h.image))}" data-fallback="${esc(h.image)}" alt="${esc(h.title)}">
+        <div class="hobby-badges">
+          <span class="hobby-badge">${esc(h.badgeLeft)}</span>
+          <span class="hobby-badge hobby-badge-accent">${esc(h.badgeRight)}</span>
+        </div>
+      </div>
+      <div class="hobby-body">
+        <h3 class="hobby-title">${esc(h.title)}</h3>
+        <p class="hobby-desc">${esc(h.description)}</p>
+        <div class="hobby-highlights">
+          ${h.highlights.map((tag) => `<span class="tag">${esc(tag)}</span>`).join('')}
+        </div>
+        <div class="hobby-footer">
+          <span class="card-cta" style="margin-top:0">${esc(h.cta)} ${ICONS.arrowRight}</span>
+        </div>
+      </div>
+    </button>`).join('');
+  attachImageFallbacks(grid);
 }
 
 function renderCaseStudies() {
@@ -907,17 +1519,38 @@ function switchPortfolioTab(tabId, scrollToSection = false) {
     if (tabId === 'graphic') {
       $('portfolioViewHeader').innerHTML = '<h3>Graphic Design Collections</h3><p>Click any category to browse every image in full resolution.</p>';
       searchWrap.hidden = false;
+      searchInput.placeholder = 'Search collections (e.g. Logo, Thumbnail, T-Shirt)...';
       searchInput.value = '';
       renderGraphicCollections('');
+    } else if (tabId === 'photography') {
+      $('portfolioViewHeader').innerHTML = '<h3>Photography Project</h3><p>Nature, macro insects, orchids, heritage landmarks &amp; festival night lights. Click any gallery to inspect in full screen.</p>';
+      searchWrap.hidden = false;
+      searchInput.placeholder = 'Search photography (e.g. Macro, Orchid, Heritage)...';
+      searchInput.value = '';
+      renderPhotographyCollections('');
     } else if (tabId === 'cases') {
       $('portfolioViewHeader').innerHTML = '<h3>Client Case Studies</h3><p>Detailed breakdowns covering goals, creative challenges, solutions and pricing tiers.</p>';
       activeCaseFilter = 'All';
       renderCaseStudies();
     } else if (tabId === 'frontend') {
-      $('portfolioViewHeader').innerHTML = '<h3>Frontend Web Development</h3><p>Responsive live websites, event platforms and practical everyday utilities.</p>';
+      $('portfolioViewHeader').innerHTML = '<h3>Web &amp; Application Design</h3><p>Responsive websites, Glassmorphism Blogger template, AI article designer, email outreach studio and creative web tools.</p>';
       const items = data.projects
         .map((p, idx) => ({ p, idx }))
         .filter(({ p }) => p[2] === 'Frontend Web Development');
+      $('projectsGrid').innerHTML = items.map(({ p, idx }) => renderProjectCard(p, idx)).join('');
+      attachImageFallbacks($('projectsGrid'));
+    } else if (tabId === 'mobile') {
+      $('portfolioViewHeader').innerHTML = '<h3>Mobile Applications (Android &amp; PWA)</h3><p>Android APKs and offline-first mobile utilities across AI cooking, LKR finance, nutrition, gold forecasting and productivity.</p>';
+      const items = data.projects
+        .map((p, idx) => ({ p, idx }))
+        .filter(({ p }) => p[2] === 'Mobile Applications');
+      $('projectsGrid').innerHTML = items.map(({ p, idx }) => renderProjectCard(p, idx)).join('');
+      attachImageFallbacks($('projectsGrid'));
+    } else if (tabId === 'electronics') {
+      $('portfolioViewHeader').innerHTML = '<h3>Arduino &amp; ESP32 Electronics Projects</h3><p>Click any build to inspect hardware photos, wiring schematics, GPIO pinout maps, firmware code snippets and GitHub repositories.</p>';
+      const items = data.projects
+        .map((p, idx) => ({ p, idx }))
+        .filter(({ p }) => p[2] === 'Arduino & ESP32');
       $('projectsGrid').innerHTML = items.map(({ p, idx }) => renderProjectCard(p, idx)).join('');
       attachImageFallbacks($('projectsGrid'));
     } else if (tabId === 'video') {
@@ -1104,11 +1737,11 @@ function setModalGallery(items) {
   attachImageFallbacks($('modalGallery'));
 }
 
-function openCollectionModal(index, trigger) {
-  const col = GRAPHIC_COLLECTIONS[index];
+function openCollectionModal(index, trigger, sourceList = GRAPHIC_COLLECTIONS, categoryPrefix = 'GRAPHIC DESIGN') {
+  const col = sourceList[index];
   if (!col) return;
   document.title = `${col.title} | Sadeepa Lakshan`;
-  $('modalCat').textContent = `GRAPHIC DESIGN • ${col.tag.toUpperCase()}`;
+  $('modalCat').textContent = `${categoryPrefix} • ${col.tag.toUpperCase()}`;
   $('modalTitle').textContent = col.title;
 
   const img = $('modalImg');
@@ -1122,16 +1755,20 @@ function openCollectionModal(index, trigger) {
   $('modalDesc').hidden = false;
   $('modalDesc').textContent = col.description;
   $('modalLink').hidden = true;
+  $('modalRepoLink').hidden = true;
+  $('modalExtraLinks').hidden = true;
+  $('modalPinout').hidden = true;
+  $('modalCodeWrap').hidden = true;
   $('modalQuoteBtn').onclick = () => {
     closeDialog($('modal'));
-    prefillContact(`Design Inquiry: ${col.title}`);
+    prefillContact(`${categoryPrefix === 'PHOTOGRAPHY' ? 'Photography' : 'Design'} Inquiry: ${col.title}`);
   };
   $('modalTags').innerHTML = `
-    <span class="tag">${col.images.length} design${col.images.length > 1 ? 's' : ''}</span>
+    <span class="tag">${col.images.length} ${categoryPrefix === 'PHOTOGRAPHY' ? 'photo' : 'design'}${col.images.length > 1 ? 's' : ''}</span>
     <span class="tag">${esc(col.tag)}</span>
     <span class="tag">Click any preview to zoom</span>`;
 
-  setModalGallery(col.images.map((raw, n) => ({ raw, alt: `${col.title} — Design ${n + 1}` })));
+  setModalGallery(col.images.map((raw, n) => ({ raw, alt: `${col.title} — ${n + 1}` })));
   attachImageFallbacks($('modal'));
   openDialog($('modal'), trigger, $('closeModal'));
 }
@@ -1173,11 +1810,50 @@ function openProjectModal(index, trigger) {
   const linkBtn = $('modalLink');
   if (url) {
     const isYt = /(?:youtube\.com|youtu\.be)/i.test(url);
+    const isGh = /github\.com/i.test(url);
     linkBtn.hidden = false;
     linkBtn.href = safeHref(url);
-    linkBtn.innerHTML = `<span>${isYt ? 'Visit Channel' : 'Visit Website'}</span>${ICONS.external}`;
+    linkBtn.innerHTML = `<span>${isYt ? 'Visit Channel' : isGh ? 'View on GitHub' : 'Visit Website'}</span>${ICONS.external}`;
   } else {
     linkBtn.hidden = true;
+  }
+  $('modalRepoLink').hidden = true;
+
+  const tech = PROJECT_TECH_DETAILS[title];
+  const extraEl = $('modalExtraLinks');
+  const pinoutEl = $('modalPinout');
+  const codeWrap = $('modalCodeWrap');
+
+  if (tech?.extraLinks?.length) {
+    extraEl.hidden = false;
+    extraEl.innerHTML = tech.extraLinks.map(([lbl, href]) =>
+      `<a target="_blank" rel="noopener" class="repo-chip-link" href="${esc(safeHref(href))}">${ICONS.github}<span>${esc(lbl)}</span>${ICONS.external}</a>`
+    ).join('');
+  } else {
+    extraEl.hidden = true;
+    extraEl.innerHTML = '';
+  }
+
+  if (tech?.pinout?.length) {
+    pinoutEl.hidden = false;
+    pinoutEl.innerHTML = `
+      <div class="modal-pinout-head">${esc(tech.platform || 'HARDWARE PINOUT & INTERFACE')}</div>
+      <table class="modal-pinout-table">
+        <thead><tr><th>Component</th><th>GPIO / Pin</th><th>Details</th></tr></thead>
+        <tbody>${tech.pinout.map(([comp, pin, fn]) => `<tr><td>${esc(comp)}</td><td><code>${esc(pin)}</code></td><td>${esc(fn)}</td></tr>`).join('')}</tbody>
+      </table>`;
+  } else {
+    pinoutEl.hidden = true;
+    pinoutEl.innerHTML = '';
+  }
+
+  if (tech?.code) {
+    codeWrap.hidden = false;
+    $('modalCodeTitle').textContent = tech.codeTitle || 'FIRMWARE / SOURCE PREVIEW';
+    $('modalCodeText').textContent = tech.code;
+  } else {
+    codeWrap.hidden = true;
+    $('modalCodeText').textContent = '';
   }
 
   $('modalQuoteBtn').onclick = () => {
@@ -1516,8 +2192,17 @@ function bindEvents() {
   // Portfolio search & back button
   $('portfolioSearch').addEventListener('input', (e) => {
     if (activeTab === 'graphic') renderGraphicCollections(e.target.value);
+    else if (activeTab === 'photography') renderPhotographyCollections(e.target.value);
   });
   $('portfolioBackBtn').addEventListener('click', () => switchPortfolioTab('overview'));
+
+  $('copyCodeBtn')?.addEventListener('click', () => {
+    const txt = $('modalCodeText')?.textContent || '';
+    if (!txt) return;
+    if (navigator.clipboard?.writeText) {
+      navigator.clipboard.writeText(txt).then(() => showToast('Code copied to clipboard')).catch(() => showToast('Copy failed'));
+    }
+  });
 
   // Event delegation for dynamic interactive cards/buttons
   document.addEventListener('click', (e) => {
@@ -1535,7 +2220,10 @@ function bindEvents() {
     }
 
     const colCard = e.target.closest('[data-open-collection]');
-    if (colCard) { openCollectionModal(Number(colCard.dataset.openCollection), colCard); return; }
+    if (colCard) { openCollectionModal(Number(colCard.dataset.openCollection), colCard, GRAPHIC_COLLECTIONS, 'GRAPHIC DESIGN'); return; }
+
+    const photoCard = e.target.closest('[data-open-photo-collection]');
+    if (photoCard) { openCollectionModal(Number(photoCard.dataset.openPhotoCollection), photoCard, PHOTOGRAPHY_COLLECTIONS, 'PHOTOGRAPHY'); return; }
 
     const projCard = e.target.closest('[data-open-project]');
     if (projCard) { openProjectModal(Number(projCard.dataset.openProject), projCard); return; }
@@ -1546,6 +2234,9 @@ function bindEvents() {
       if (name === 'Graphic Design') openSkillModal(skillBtn);
       else if (name === 'Video Editing') switchPortfolioTab('video', true);
       else if (name === 'Frontend Development') switchPortfolioTab('frontend', true);
+      else if (name === 'Mobile App Development') switchPortfolioTab('mobile', true);
+      else if (name === 'Arduino & ESP32 IoT') switchPortfolioTab('electronics', true);
+      else if (name === 'Photography') switchPortfolioTab('photography', true);
       return;
     }
 
@@ -1565,7 +2256,7 @@ function bindEvents() {
 
   // Keyboard activation for clickable cards
   document.addEventListener('keydown', (e) => {
-    if ((e.key === 'Enter' || e.key === ' ') && e.target.matches('[data-open-project],[data-open-collection]')) {
+    if ((e.key === 'Enter' || e.key === ' ') && e.target.matches('[data-open-project],[data-open-collection],[data-open-photo-collection]')) {
       e.preventDefault();
       e.target.click();
       return;
@@ -1721,6 +2412,7 @@ function init() {
   renderPortfolioTabs();
   renderOverview();
   renderComparisons();
+  renderHobbies();
   renderSkillsAndFeatures();
   renderServicesAndPackages();
   renderProcessAndTestimonials();
