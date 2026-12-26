@@ -1,0 +1,213 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="Media kit for Sadeepa Lakshan — graphic designer, video editor and frontend developer.">
+  <meta name="theme-color" content="#0A0A0B" id="themeColorMeta">
+  <title>Sadeepa Lakshan — Media Kit</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%230A0A0B'/%3E%3Crect x='2' y='2' width='96' height='96' rx='20' fill='none' stroke='%2322D3EE' stroke-opacity='0.28' stroke-width='2.5'/%3E%3Cpath d='M58 15 40 17Q30 18 24 26L18 36Q13 43 19 49L34 64 54 61 36 40Z' fill='%23F5F5F7'/%3E%3Cpath d='M65 14 86 11 68 32 47 35Z' fill='%2322D3EE'/%3E%3Cpath d='M42 85 60 83Q70 82 76 74L82 64Q87 57 81 51L66 36 46 39 64 60Z' fill='%23F5F5F7'/%3E%3Cpath d='M35 86 14 89 32 68 53 65Z' fill='%2322D3EE'/%3E%3C/svg%3E">
+  <script>
+    (function () {
+      try {
+        if (localStorage.getItem('sadeepaTheme') === 'light') {
+          document.documentElement.classList.add('light');
+          var m = document.getElementById('themeColorMeta');
+          if (m) m.setAttribute('content', '#FAFAFA');
+        }
+      } catch (e) {}
+    })();
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #0a0a0b; --surface: #131316; --surface-2: #0f0f12;
+      --ink: #f5f5f7; --ink-2: #b4b4bd; --muted: #8f8f99;
+      --accent: #22d3ee; --accent-soft: rgba(34,211,238,.1);
+      --border: rgba(255,255,255,.1); --border-strong: rgba(255,255,255,.18);
+      --btn-bg: #f5f5f7; --btn-ink: #0a0a0b;
+    }
+    :root.light {
+      color-scheme: light;
+      --bg: #fafafa; --surface: #ffffff; --surface-2: #f3f3f5;
+      --ink: #0f1012; --ink-2: #444750; --muted: #5d606b;
+      --accent: #0e7490; --accent-soft: rgba(14,116,144,.08);
+      --border: rgba(15,16,18,.1); --border-strong: rgba(15,16,18,.2);
+      --btn-bg: #0f1012; --btn-ink: #ffffff;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; background: var(--bg); color: var(--ink);
+      font-family: Inter, system-ui, sans-serif; line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+    .page { max-width: 920px; margin: 0 auto; padding: 36px 24px 64px; }
+    .topbar {
+      display: flex; justify-content: space-between; align-items: center;
+      gap: 12px; margin-bottom: 32px;
+    }
+    .back {
+      color: var(--ink-2); text-decoration: none; font-size: .875rem; font-weight: 500;
+    }
+    .back:hover { color: var(--accent); }
+    .top-actions { display: flex; gap: 10px; align-items: center; }
+    .btn {
+      padding: 8px 16px; border-radius: 999px; font: 600 .82rem Inter, sans-serif;
+      cursor: pointer; border: 1px solid var(--border-strong); background: var(--surface);
+      color: var(--ink); text-decoration: none;
+    }
+    .btn-primary { background: var(--btn-bg); color: var(--btn-ink); border-color: transparent; }
+    .mono {
+      font-family: "JetBrains Mono", monospace; font-size: .72rem;
+      letter-spacing: .14em; text-transform: uppercase; color: var(--accent);
+    }
+    .hero {
+      padding: clamp(28px, 5vw, 52px); border: 1px solid var(--border);
+      border-radius: 22px; background: var(--surface);
+    }
+    h1, h2 { font-family: "Space Grotesk", sans-serif; letter-spacing: -.04em; margin: 0; }
+    h1 { font-size: clamp(2.8rem, 8vw, 4.8rem); line-height: .94; margin: 14px 0 18px; }
+    h2 { font-size: 1.45rem; margin-bottom: 16px; }
+    .lead { max-width: 600px; color: var(--ink-2); font-size: 1.05rem; margin: 0; }
+    .section { margin-top: 38px; }
+    .stats {
+      display: grid; grid-template-columns: repeat(3, 1fr);
+      border: 1px solid var(--border); border-radius: 16px;
+      background: var(--surface); overflow: hidden;
+    }
+    .stat { padding: 24px; border-right: 1px solid var(--border); }
+    .stat:last-child { border-right: none; }
+    .stat strong {
+      display: block; font-family: "Space Grotesk", sans-serif;
+      font-size: 2rem; letter-spacing: -.04em;
+    }
+    .stat span {
+      font-family: "JetBrains Mono", monospace; font-size: .72rem;
+      letter-spacing: .1em; text-transform: uppercase; color: var(--muted);
+    }
+    .services { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
+    .service {
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 18px 20px; border: 1px solid var(--border); border-radius: 14px;
+      background: var(--surface); color: var(--ink-2); font-weight: 500;
+    }
+    .service small { font-family: "JetBrains Mono", monospace; color: var(--accent); font-size: .72rem; }
+    .chips { display: flex; flex-wrap: wrap; gap: 8px; }
+    .chip {
+      padding: 6px 12px; border-radius: 8px; border: 1px solid var(--border);
+      background: var(--surface-2); font-family: "JetBrains Mono", monospace;
+      font-size: .75rem; color: var(--ink-2);
+    }
+    .contact {
+      margin-top: 42px; padding: 32px; border-radius: 20px;
+      background: var(--btn-bg); color: var(--btn-ink);
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 18px;
+    }
+    .contact .mono { color: inherit; opacity: .65; }
+    .contact h2 { margin-top: 6px; font-size: 1.65rem; }
+    .contact-links { display: flex; flex-direction: column; gap: 6px; font-size: .92rem; }
+    .contact-links a { color: inherit; font-weight: 600; text-decoration: none; }
+    .contact-links a:hover { text-decoration: underline; }
+    @media (max-width: 640px) {
+      .stats, .services { grid-template-columns: 1fr; }
+      .stat { border-right: none; border-bottom: 1px solid var(--border); }
+      .stat:last-child { border-bottom: none; }
+    }
+    @media print {
+      .topbar, .no-print { display: none !important; }
+      body { background: #fff; color: #000; }
+      .hero, .stats, .service, .chip { border-color: #ddd; background: #fff; }
+      .contact { background: #111; color: #fff; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    }
+  </style>
+</head>
+<body>
+  <main class="page">
+    <div class="topbar">
+      <a class="back" href="index.html">← Back to Portfolio</a>
+      <div class="top-actions">
+        <button class="btn" type="button" onclick="window.print()">Print / Save PDF</button>
+        <button id="themeBtn" class="btn btn-primary" type="button" aria-label="Toggle theme">Theme</button>
+      </div>
+    </div>
+
+    <section class="hero">
+      <span class="mono">Creative Media Kit · 2026</span>
+      <h1>Sadeepa<br>Lakshan<span style="color:var(--accent)">.</span></h1>
+      <p class="lead">
+        Graphic Designer, Video Editor and Frontend Developer creating clear, energetic visual work and fast modern digital experiences from Sri Lanka.
+      </p>
+    </section>
+
+    <section class="section">
+      <h2>At a glance</h2>
+      <div class="stats">
+        <div class="stat"><strong>25+</strong><span>Completed Projects</span></div>
+        <div class="stat"><strong>15+</strong><span>Satisfied Clients</span></div>
+        <div class="stat"><strong>100+</strong><span>YouTube Videos</span></div>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2>Creative services</h2>
+      <div class="services">
+        <div class="service"><span>Graphic design &amp; brand identity</span><small>From $5</small></div>
+        <div class="service"><span>YouTube thumbnails &amp; channel art</span><small>High CTR</small></div>
+        <div class="service"><span>Video editing &amp; motion graphics</span><small>From $10</small></div>
+        <div class="service"><span>Frontend web development</span><small>From $75</small></div>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2>Tools &amp; capabilities</h2>
+      <div class="chips">
+        <span class="chip">Adobe Photoshop</span>
+        <span class="chip">Adobe Illustrator</span>
+        <span class="chip">Canva</span>
+        <span class="chip">Premiere Pro</span>
+        <span class="chip">After Effects</span>
+        <span class="chip">CapCut</span>
+        <span class="chip">HTML5</span>
+        <span class="chip">CSS3</span>
+        <span class="chip">JavaScript</span>
+        <span class="chip">React</span>
+      </div>
+      <p class="lead" style="margin-top:16px;font-size:.96rem">
+        Work is shaped around visual storytelling, clarity, responsiveness and strong audience retention across desktop and mobile platforms.
+      </p>
+    </section>
+
+    <section class="contact">
+      <div>
+        <span class="mono">Let's Work Together</span>
+        <h2>Book a project or collaboration</h2>
+      </div>
+      <div class="contact-links">
+        <a href="mailto:sadeepapemasiri2@gmail.com">sadeepapemasiri2@gmail.com</a>
+        <a href="https://wa.me/94757877836" target="_blank" rel="noopener">WhatsApp: +94 75 787 7836</a>
+        <a href="https://www.youtube.com/@sadeepatech" target="_blank" rel="noopener">youtube.com/@sadeepatech</a>
+        <span>Sri Lanka (UTC+5:30)</span>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    (function () {
+      var btn = document.getElementById('themeBtn');
+      var meta = document.getElementById('themeColorMeta');
+      function sync(persist) {
+        var isLight = document.documentElement.classList.contains('light');
+        if (meta) meta.setAttribute('content', isLight ? '#FAFAFA' : '#0A0A0B');
+        btn.textContent = isLight ? 'Dark' : 'Light';
+        btn.setAttribute('aria-pressed', String(isLight));
+        if (persist) { try { localStorage.setItem('sadeepaTheme', isLight ? 'light' : 'dark'); } catch (e) {} }
+      }
+      btn.onclick = function () { document.documentElement.classList.toggle('light'); sync(true); };
+      sync(false);
+    })();
+  </script>
+</body>
+</html>

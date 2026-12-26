@@ -1,0 +1,1047 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#0A0A0B">
+  <title>SADEEPA TECH — Portfolio Studio</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%230A0A0B'/%3E%3Crect x='2' y='2' width='96' height='96' rx='20' fill='none' stroke='%2322D3EE' stroke-opacity='0.28' stroke-width='2.5'/%3E%3Cpath d='M58 15 40 17Q30 18 24 26L18 36Q13 43 19 49L34 64 54 61 36 40Z' fill='%23F5F5F7'/%3E%3Cpath d='M65 14 86 11 68 32 47 35Z' fill='%2322D3EE'/%3E%3Cpath d='M42 85 60 83Q70 82 76 74L82 64Q87 57 81 51L66 36 46 39 64 60Z' fill='%23F5F5F7'/%3E%3Cpath d='M35 86 14 89 32 68 53 65Z' fill='%2322D3EE'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #0a0a0b; --bg-2: #0f0f12; --card: #131316; --card-2: #19191e;
+      --ink: #f5f5f7; --ink-2: #b4b4bd; --muted: #8f8f99;
+      --accent: #22d3ee; --accent-soft: rgba(34,211,238,.1); --accent-border: rgba(34,211,238,.32);
+      --border: rgba(255,255,255,.09); --border-strong: rgba(255,255,255,.18);
+      --ok: #34d399; --warn: #fbbf24; --danger: #f87171;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; background: var(--bg); color: var(--ink);
+      font-family: Inter, system-ui, sans-serif; line-height: 1.5; min-height: 100vh;
+    }
+    button, input, textarea, select { font: inherit; color: inherit; }
+    .shell { display: grid; grid-template-columns: 248px minmax(0, 1fr); min-height: 100vh; }
+    .sidebar {
+      position: sticky; top: 0; height: 100vh; padding: 20px 16px;
+      background: var(--bg-2); border-right: 1px solid var(--border);
+      display: flex; flex-direction: column; gap: 6px;
+    }
+    .brand {
+      display: flex; align-items: center; gap: 10px; padding: 6px 8px 18px;
+      border-bottom: 1px solid var(--border); margin-bottom: 10px;
+      text-decoration: none; color: inherit;
+    }
+    .brand b { font-family: "Space Grotesk", sans-serif; font-size: 15px; display: block; }
+    .brand small { font-family: "JetBrains Mono", monospace; font-size: 10px; color: var(--muted); letter-spacing: .12em; }
+    .nav-btn {
+      display: flex; align-items: center; justify-content: space-between;
+      width: 100%; padding: 10px 12px; border: 1px solid transparent; border-radius: 10px;
+      background: none; color: var(--muted); font-size: 13px; font-weight: 500;
+      cursor: pointer; text-align: left; text-decoration: none;
+    }
+    .nav-btn:hover { background: rgba(255,255,255,.04); color: var(--ink); }
+    .nav-btn.active { background: var(--accent-soft); border-color: var(--accent-border); color: var(--accent); font-weight: 600; }
+    .sidebar-foot { margin-top: auto; padding-top: 14px; border-top: 1px solid var(--border); font-size: 11px; color: var(--muted); }
+    .main { padding: 28px clamp(18px, 4vw, 44px) 60px; max-width: 1360px; width: 100%; margin: 0 auto; }
+    .topbar {
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end;
+      gap: 16px; margin-bottom: 28px;
+    }
+    .eyebrow {
+      font-family: "JetBrains Mono", monospace; font-size: 10px;
+      letter-spacing: .16em; text-transform: uppercase; color: var(--accent);
+    }
+    h1 { font-family: "Space Grotesk", sans-serif; font-size: clamp(1.6rem, 3vw, 2.2rem); letter-spacing: -.03em; margin: 6px 0 4px; }
+    .subtitle { margin: 0; font-size: 13px; color: var(--muted); }
+    .actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+    .status { font-family: "JetBrains Mono", monospace; font-size: 11px; color: var(--muted); margin-right: 6px; display: inline-flex; align-items: center; gap: 6px; }
+    .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--ok); }
+    .dot.dirty { background: var(--warn); }
+    .btn {
+      padding: 9px 14px; border-radius: 999px; border: 1px solid var(--border-strong);
+      background: var(--card); color: var(--ink); font-size: 12px; font-weight: 600;
+      cursor: pointer; transition: border-color .2s, background .2s;
+    }
+    .btn:hover { border-color: var(--accent); color: var(--accent); }
+    .btn-primary { background: var(--ink); color: var(--bg); border-color: transparent; }
+    .btn-primary:hover { background: #fff; color: #000; }
+    .btn-danger { border-color: rgba(248,113,113,.3); color: var(--danger); background: rgba(248,113,113,.08); }
+    .btn-danger:hover { border-color: var(--danger); color: var(--danger); }
+    .pane { display: none; }
+    .pane.active { display: block; }
+    .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+    .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
+    .panel {
+      background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 20px;
+    }
+    .panel + .panel { margin-top: 16px; }
+    .panel h2 { font-family: "Space Grotesk", sans-serif; font-size: 17px; margin: 0 0 4px; }
+    .stat-num { font-family: "Space Grotesk", sans-serif; font-size: 32px; font-weight: 700; color: var(--accent); margin-top: 10px; }
+    .card {
+      background: var(--bg-2); border: 1px solid var(--border); border-radius: 12px; padding: 14px;
+      display: grid; gap: 10px;
+    }
+    label { display: grid; gap: 5px; font-family: "JetBrains Mono", monospace; font-size: 10px; letter-spacing: .1em; text-transform: uppercase; color: var(--ink-2); }
+    .field {
+      width: 100%; padding: 9px 11px; border-radius: 9px; border: 1px solid var(--border);
+      background: var(--bg); color: var(--ink); font-family: Inter, sans-serif; font-size: 13px;
+      text-transform: none; letter-spacing: normal; outline: none; resize: vertical;
+    }
+    .field:focus { border-color: var(--accent); }
+    .bar { height: 5px; background: var(--bg); border-radius: 99px; overflow: hidden; margin-top: 10px; }
+    .bar > span { display: block; height: 100%; background: var(--accent); }
+    .check-row { display: flex; justify-content: space-between; font-size: 13px; padding: 8px 0; border-bottom: 1px solid var(--border); }
+    .check-row:last-child { border-bottom: none; }
+    .ok { color: var(--ok); }
+    .warn { color: var(--warn); }
+    .mobile-bar { display: none; }
+    .toast {
+      position: fixed; right: 20px; bottom: 20px; z-index: 90;
+      padding: 12px 16px; border-radius: 12px; background: var(--card-2);
+      border: 1px solid var(--accent-border); font-size: 13px;
+      opacity: 0; transform: translateY(12px); pointer-events: none; transition: .22s ease;
+    }
+    .toast.show { opacity: 1; transform: none; }
+    .overlay {
+      position: fixed; inset: 0; z-index: 80; background: rgba(0,0,0,.78);
+      display: none; align-items: center; justify-content: center; padding: 20px;
+    }
+    .overlay.open { display: flex; }
+    .modal {
+      width: min(100%, 820px); max-height: 90vh; overflow-y: auto;
+      background: var(--card); border: 1px solid var(--border-strong); border-radius: 18px; padding: 22px;
+    }
+    .thumb { width: 100%; height: 110px; object-fit: cover; border-radius: 8px; border: 1px solid var(--border); background: var(--bg); }
+    .toolbar { display: flex; flex-wrap: wrap; gap: 10px; margin: 14px 0; }
+    @media (max-width: 960px) {
+      .shell { grid-template-columns: 1fr; }
+      .mobile-bar {
+        display: flex; align-items: center; justify-content: space-between;
+        padding: 12px 16px; background: var(--bg-2); border-bottom: 1px solid var(--border);
+        position: sticky; top: 0; z-index: 40;
+      }
+      .sidebar {
+        position: fixed; left: 0; top: 0; bottom: 0; z-index: 60; width: 260px;
+        transform: translateX(-105%); transition: transform .25s ease;
+      }
+      .sidebar.open { transform: none; }
+      .grid-4, .grid-3, .grid-2 { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <div class="mobile-bar">
+    <button class="btn" type="button" id="openSide">Menu</button>
+    <strong style="font-family:'Space Grotesk',sans-serif;font-size:14px">SADEEPA STUDIO</strong>
+    <a class="btn" href="index.html" target="_blank">Live</a>
+  </div>
+
+  <div class="shell">
+    <aside id="sidebar" class="sidebar">
+      <a href="#dashboard" class="brand" data-tab="dashboard">
+        <svg width="34" height="34" viewBox="0 0 100 100" aria-hidden="true">
+          <rect width="100" height="100" rx="24" fill="rgba(255,255,255,.06)" stroke="rgba(255,255,255,.2)" stroke-width="3"/>
+          <g transform="translate(15 15) scale(0.7)">
+            <path d="M58 15 40 17Q30 18 24 26L18 36Q13 43 19 49L34 64 54 61 36 40Z" fill="#F5F5F7"/>
+            <path d="M65 14 86 11 68 32 47 35Z" fill="#22D3EE"/>
+            <path d="M42 85 60 83Q70 82 76 74L82 64Q87 57 81 51L66 36 46 39 64 60Z" fill="#F5F5F7"/>
+            <path d="M35 86 14 89 32 68 53 65Z" fill="#22D3EE"/>
+          </g>
+        </svg>
+        <span><b>SADEEPA TECH</b><small>PORTFOLIO STUDIO</small></span>
+      </a>
+      <button class="nav-btn active" type="button" data-tab="dashboard">Dashboard</button>
+      <button class="nav-btn" type="button" data-tab="profile">Profile &amp; About</button>
+      <button class="nav-btn" type="button" data-tab="projects">Projects</button>
+      <button class="nav-btn" type="button" data-tab="skills">Skills</button>
+      <button class="nav-btn" type="button" data-tab="services">Services</button>
+      <button class="nav-btn" type="button" data-tab="timeline">Timeline</button>
+      <button class="nav-btn" type="button" data-tab="features">Features</button>
+      <button class="nav-btn" type="button" data-tab="contact">Contact &amp; Socials</button>
+
+      <div class="sidebar-foot">
+        <a class="nav-btn" href="index.html" target="_blank">Open live portfolio ↗</a>
+        <a class="nav-btn" href="media-kit.html" target="_blank">Open media kit ↗</a>
+        <div style="padding:8px 12px 0">Stored locally in this browser. Export backups regularly.</div>
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <div>
+          <span class="eyebrow">Content Management System</span>
+          <h1 id="pageTitle">Dashboard overview</h1>
+          <p id="pageSub" class="subtitle">Manage your portfolio content from one self-contained workspace.</p>
+        </div>
+        <div class="actions">
+          <span class="status" id="saveStatus"><span class="dot"></span>All changes saved</span>
+          <button class="btn" type="button" id="backupBtn">Backup JSON</button>
+          <button class="btn" type="button" id="restoreBtn">Restore</button>
+          <input id="restoreInput" type="file" accept="application/json,.json" hidden>
+          <button class="btn" type="button" id="previewBtn">Preview</button>
+          <button class="btn btn-primary" type="button" id="saveBtn">Save changes</button>
+        </div>
+      </header>
+
+      <section id="pane-dashboard" class="pane active">
+        <div class="grid-4" id="dashStats"></div>
+        <div class="grid-2" style="margin-top:16px">
+          <div class="panel">
+            <h2>Quick actions</h2>
+            <p class="subtitle" style="margin-bottom:14px">Jump straight to any section of your live portfolio.</p>
+            <div class="grid-2">
+              <button type="button" class="card" style="text-align:left;cursor:pointer" data-tab="profile"><strong>Edit Profile</strong><span class="subtitle">Name, tagline, bio &amp; photo</span></button>
+              <button type="button" class="card" style="text-align:left;cursor:pointer" data-tab="projects"><strong>Manage Projects</strong><span class="subtitle">Add work, galleries &amp; links</span></button>
+              <button type="button" class="card" style="text-align:left;cursor:pointer" data-tab="services"><strong>Update Services</strong><span class="subtitle">Keep your offerings current</span></button>
+              <button type="button" class="card" style="text-align:left;cursor:pointer" data-tab="contact"><strong>Contact &amp; Socials</strong><span class="subtitle">Email, location &amp; channels</span></button>
+            </div>
+          </div>
+          <div class="panel">
+            <h2>Portfolio health</h2>
+            <div id="healthList" style="margin-top:10px"></div>
+            <div style="display:flex;justify-content:space-between;font-size:12px;margin-top:14px">
+              <span class="subtitle">Completion</span><strong id="healthPct" style="color:var(--accent)">0%</strong>
+            </div>
+            <div class="bar"><span id="healthBar" style="width:0%"></span></div>
+            <button type="button" class="btn btn-danger" style="margin-top:16px" id="resetBtn">Reset to starter content</button>
+          </div>
+        </div>
+      </section>
+
+      <section id="pane-profile" class="pane">
+        <div class="grid-2">
+          <div class="panel" style="display:grid;gap:12px">
+            <h2>Hero Profile</h2>
+            <label>Full name<input class="field" data-bind="name"></label>
+            <label>Professional title<input class="field" data-bind="title"></label>
+            <label>Availability badge<input class="field" data-bind="availability"></label>
+            <label>Hero tagline<textarea class="field" rows="3" data-bind="tagline"></textarea></label>
+            <label>Profile image path or URL<input class="field" data-bind="profileImage"></label>
+          </div>
+          <div class="panel" style="display:grid;gap:12px">
+            <h2>About Story</h2>
+            <label>Paragraph 1<textarea class="field" rows="3" data-bio="0"></textarea></label>
+            <label>Paragraph 2<textarea class="field" rows="3" data-bio="1"></textarea></label>
+            <label>Paragraph 3<textarea class="field" rows="3" data-bio="2"></textarea></label>
+            <label>Footer tagline<input class="field" data-bind="footer"></label>
+          </div>
+        </div>
+        <div class="panel">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px">
+            <h2>KPI Statistics</h2>
+            <button class="btn" type="button" data-add="stats">+ Add stat</button>
+          </div>
+          <div id="statsEditor" class="grid-4"></div>
+        </div>
+      </section>
+
+      <section id="pane-projects" class="pane">
+        <div class="panel">
+          <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px">
+            <h2>Project Library</h2>
+            <button class="btn btn-primary" type="button" data-add="projects">+ Add project</button>
+          </div>
+          <div class="toolbar">
+            <input id="projSearch" class="field" style="max-width:320px" placeholder="Search projects...">
+            <select id="projFilter" class="field" style="max-width:220px"><option value="all">All categories</option></select>
+          </div>
+          <div id="projectsEditor" class="grid-2"></div>
+        </div>
+      </section>
+
+      <section id="pane-skills" class="pane">
+        <div class="panel">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px">
+            <h2>Skills &amp; Proficiency</h2>
+            <button class="btn btn-primary" type="button" data-add="skills">+ Add skill</button>
+          </div>
+          <div id="skillsEditor" class="grid-3"></div>
+        </div>
+      </section>
+
+      <section id="pane-services" class="pane">
+        <div class="panel">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px">
+            <h2>Services</h2>
+            <button class="btn btn-primary" type="button" data-add="services">+ Add service</button>
+          </div>
+          <div id="servicesEditor" class="grid-3"></div>
+        </div>
+      </section>
+
+      <section id="pane-timeline" class="pane">
+        <div class="panel">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px">
+            <h2>Timeline Milestones</h2>
+            <button class="btn btn-primary" type="button" data-add="timeline">+ Add milestone</button>
+          </div>
+          <div id="timelineEditor" class="grid-2"></div>
+        </div>
+      </section>
+
+      <section id="pane-features" class="pane">
+        <div class="panel">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px">
+            <h2>Strengths / Features</h2>
+            <button class="btn btn-primary" type="button" data-add="features">+ Add feature</button>
+          </div>
+          <div id="featuresEditor" class="grid-3"></div>
+        </div>
+      </section>
+
+      <section id="pane-contact" class="pane">
+        <div class="grid-2">
+          <div class="panel" style="display:grid;gap:12px;align-content:start">
+            <h2>Contact Details</h2>
+            <label>Email address<input class="field" type="email" data-contact="email"></label>
+            <label>Location<input class="field" data-contact="location"></label>
+          </div>
+          <div class="panel">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px">
+              <h2>Social Links</h2>
+              <button class="btn btn-primary" type="button" data-add="socials">+ Add link</button>
+            </div>
+            <div id="socialEditor" style="display:grid;gap:10px"></div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <div id="previewOverlay" class="overlay" role="dialog" aria-modal="true" aria-labelledby="previewHeading">
+    <div class="modal">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px">
+        <h2 id="previewHeading" style="margin:0;font-family:'Space Grotesk',sans-serif">Portfolio Snapshot</h2>
+        <button class="btn" type="button" id="closePreview">Close</button>
+      </div>
+      <div id="previewBody"></div>
+    </div>
+  </div>
+
+  <script>
+    'use strict';
+
+    const KEY = 'sadeepaPortfolioData';
+    const ICON_CHOICES = [
+      ['palette', 'Palette / Design'],
+      ['video', 'Video / Motion'],
+      ['code', 'Code / Web'],
+      ['rocket', 'Rocket / Launch']
+    ];
+    const DEFAULT_CATEGORIES = [
+      'Frontend Web Development',
+      'Video Editing',
+      'Logo Design',
+      'YouTube Thumbnail Design',
+      'Graphic Design'
+    ];
+
+    const starter = {
+      schemaVersion: 2,
+      name: 'Sadeepa Lakshan',
+      title: 'Graphic Designer • Video Editor • Frontend Developer • Creative Visual Artist',
+      tagline: 'I turn ideas into striking visuals, memorable brands and fast, beautiful digital experiences.',
+      availability: 'Available for freelance',
+      profileImage: 'sadeepa-profile.png',
+      bio: [
+        "I'm Sadeepa Lakshan, a multidisciplinary creative focused on graphic design, video editing, branding and frontend development.",
+        'I enjoy combining visual storytelling with technology to build work that looks polished, communicates clearly and feels modern.',
+        'My goal is simple: create useful, memorable digital experiences that help ideas stand out.'
+      ],
+      stats: [
+        ['Projects', '25+'],
+        ['Clients', '15+'],
+        ['Skills', '6+'],
+        ['YouTube', '100+ videos']
+      ],
+      skills: [
+        ['Graphic Design', 'Photoshop • Illustrator • Canva', 92, 'palette'],
+        ['Video Editing', 'Premiere Pro • After Effects • CapCut', 88, 'video'],
+        ['Frontend Development', 'HTML • CSS • JavaScript • React', 86, 'code']
+      ],
+      projects: [
+        [
+          'All-in-One Tools',
+          'A practical all-in-one tools website that brings useful everyday utilities into one clean, easy-to-use place.',
+          'Frontend Web Development',
+          'HTML • CSS • JavaScript • Web Tools',
+          'all-in-one-tools-preview.png',
+          'Designed and built a streamlined tools hub with a clear interface that helps visitors access useful web utilities quickly. The project focuses on simple navigation, responsive layout and a polished digital experience.',
+          'all-in-one-tools-preview.png',
+          'https://sadeepas.github.io/ALL-IN-ONE-TOOLS/'
+        ],
+        [
+          'Sadeepa Tech Landing Page',
+          "A responsive technology landing page introducing Sadeepa Tech with a clear, modern digital presence.",
+          'Frontend Web Development',
+          'HTML • CSS • JavaScript',
+          'sadeepa-tech-landing-preview.png',
+          "A polished landing page for Sadeepa Tech, designed to showcase the channel's technology-focused identity. The layout combines an engaging hero area, clear calls to action and responsive presentation for visitors across desktop and mobile devices.",
+          'sadeepa-tech-landing-preview.png',
+          'https://sadeepatech.github.io/SADEEPA-TECH-landing-page/'
+        ],
+        [
+          'Sadeepa Tech Blog',
+          'A technology blog sharing practical guides, tutorials and creative insights for learners and makers.',
+          'Frontend Web Development',
+          'Blogger • Technology • Tutorials',
+          'sadeepa-tech-channel-logo.jpg',
+          'Sadeepa Tech Blog is a place for technology tutorials, practical guides and creative learning resources. It extends the Sadeepa Tech ecosystem with useful written content for students, creators and tech enthusiasts.',
+          'sadeepa-tech-channel-logo.jpg',
+          'https://sadeepatech.blogspot.com/'
+        ],
+        [
+          'Science Day Innovative Website',
+          'An interactive Science Day experience built to present innovation, discovery and student creativity.',
+          'Frontend Web Development',
+          'HTML • CSS • JavaScript',
+          'https://images.unsplash.com/photo-1532094349884-543bc11b234d?auto=format&fit=crop&w=1200&q=85',
+          'A science-focused event website that turns Science Day content into a clear, engaging online experience. It uses a modern visual direction to highlight innovation, exploration and educational activities for students and visitors.',
+          'https://images.unsplash.com/photo-1532094349884-543bc11b234d?auto=format&fit=crop&w=1200&q=85',
+          'https://sdeepalakshan45-cyber.github.io/science-day-innovative-/'
+        ],
+        [
+          'Science Day Mathematics Website',
+          'A mathematics-themed Science Day website that makes learning and event information more engaging.',
+          'Frontend Web Development',
+          'HTML • CSS • JavaScript',
+          'https://images.unsplash.com/photo-1635070041078-e363dbe005cb?auto=format&fit=crop&w=1200&q=85',
+          'A dedicated mathematics website created for Science Day. The responsive interface presents maths-related content in an approachable way, combining an educational purpose with a clean, modern web design.',
+          'https://images.unsplash.com/photo-1635070041078-e363dbe005cb?auto=format&fit=crop&w=1200&q=85',
+          'https://lakshansadee928-sketch.github.io/science-day-maths-website/'
+        ],
+        [
+          'Sadeepa Tech — YouTube Channel',
+          'Technology tutorials and practical builds for creators, students and DIY makers.',
+          'Video Editing',
+          'Channel Branding • Tech Content • Video Editing',
+          'sadeepa-tech-channel-logo.jpg',
+          'Sadeepa Tech is a technology channel for tech enthusiasts, engineering and computer science students, DIY makers, and beginner-to-intermediate developers.',
+          'sadeepa-tech-channel-logo.jpg',
+          'https://www.youtube.com/@sadeepatech'
+        ],
+        [
+          'Epic Cut Trailers — YouTube Channel',
+          'High-energy cinematic edits, trailers and promotional cuts for movie fans.',
+          'Video Editing',
+          'Trailer Editing • Cinematic Cuts • Sound Design',
+          'epic-cut-trailers-logo.png',
+          'Epic Cut Trailers delivers high-energy movie and TV teasers, concept and fan trailers, AI-generated creative trailers, fictional movie promos and custom cinematic edits.',
+          'epic-cut-trailers-logo.png',
+          'https://www.youtube.com/@EpicCutTrailers/videos'
+        ],
+        [
+          'Modern Minimalist & Luxury Brand Identity Suite',
+          'Premium minimalist identities for tech, luxury, creative and e-commerce brands, designed for clarity at every scale.',
+          'Logo Design',
+          'Adobe Illustrator • Vector Design • Brand Strategy',
+          'photo.png',
+          '',
+          'photo.png',
+          ''
+        ],
+        [
+          'Minimalist & Modern Corporate Logo Design',
+          'A scalable identity collection balancing corporate authority, creative expression and modern visual appeal.',
+          'Logo Design',
+          'Adobe Illustrator • Vector Design • Typography',
+          'photo2.png',
+          '',
+          'photo2.png',
+          ''
+        ],
+        [
+          'Modern Minimalist Logo & Brand Identity Design',
+          'A diverse collection of clean, timeless brand marks made to feel premium in both dark and light applications.',
+          'Logo Design',
+          'Adobe Illustrator • Logo Design • Brand Identity',
+          'photo3.png',
+          '',
+          'photo3.png',
+          ''
+        ],
+        [
+          'MrBeast-Style CTR-Boosting YouTube Thumbnail',
+          'A high-energy challenge thumbnail designed to communicate huge stakes, scale and excitement in a single glance.',
+          'YouTube Thumbnail Design',
+          'Photoshop • Photo Manipulation • Color Grading',
+          'thumbnail1.png',
+          '',
+          'thumbnail1.png',
+          ''
+        ],
+        [
+          'High-Click AI Tech YouTube Thumbnail Design',
+          'A striking AI and productivity thumbnail built for clarity, branding and maximum click-through rate.',
+          'YouTube Thumbnail Design',
+          'Photoshop • Typography • Photo Manipulation',
+          'thumbnail2.png',
+          '',
+          'thumbnail2.png',
+          ''
+        ],
+        [
+          'High-Click Tech Unboxing YouTube Thumbnail',
+          'A bold OnePlus Nord 4 unboxing thumbnail that balances product specifications with a high-energy curiosity hook.',
+          'YouTube Thumbnail Design',
+          'Photoshop • Product Compositing • Color Grading',
+          'thumbnail3.png',
+          '',
+          'thumbnail3.png',
+          ''
+        ],
+        [
+          'High-CTR Finance YouTube Thumbnail Design',
+          'A cinematic personal-finance thumbnail designed to make wealth-building content feel immediate, clear and aspirational.',
+          'YouTube Thumbnail Design',
+          'Photoshop • Visual Storytelling • Typography',
+          'thumbnail4.png',
+          '',
+          'thumbnail4.png',
+          ''
+        ],
+        [
+          'High-CTR Gaming YouTube Thumbnail Designs',
+          'An action-packed PUBG thumbnail optimized for gaming-video clicks with explosive energy and clear mobile-first text hierarchy.',
+          'YouTube Thumbnail Design',
+          'Photoshop • Gaming Art • Photo Manipulation',
+          'thumbnail5.png',
+          '',
+          'thumbnail5.png',
+          ''
+        ]
+      ],
+      services: [
+        ['Logo & Brand Identity Design', 'Build a recognizable visual identity with logo, colors and supporting assets.', '◈'],
+        ['YouTube Thumbnail & Channel Art', 'Eye-catching creator visuals designed for clarity and clicks.', '▣'],
+        ['Video Editing & Motion Graphics', 'Clean edits, transitions, titles and motion graphics for modern content.', '▶'],
+        ['Frontend Web Development', 'Responsive websites that are fast, accessible and visually polished.', '</>'],
+        ['Social Media Graphics Package', 'Consistent social visuals for launches, promotions and campaigns.', '✦']
+      ],
+      timeline: [
+        ['2026', 'Creative Portfolio & Web Projects', 'Building modern frontend experiences and expanding design services.'],
+        ['2025', 'YouTube & Design Growth', 'Created technology/gaming content while developing graphic and thumbnail skills.'],
+        ['2023', 'YouTube Channel Started', 'Started creating and sharing YouTube content.'],
+        ['2023', 'Web Development Started', 'Began learning and building websites with frontend technologies.'],
+        ['2022', 'Video Editing Started', 'Started my video editing journey and developed creative editing skills.'],
+        ['2021', 'Graphic Design Started', 'Started learning graphic design and creating visual work.']
+      ],
+      features: [
+        ['Visual-first thinking', 'Clear, memorable creative work built around your goals and audience.', 'palette'],
+        ['Modern web craft', 'Responsive interfaces that feel fast, polished, and easy to use.', 'code'],
+        ['Ready to launch', 'A focused process from idea to final assets, ready for your audience.', 'rocket']
+      ],
+      contact: {
+        email: 'sadeepapemasiri2@gmail.com',
+        location: 'Sri Lanka'
+      },
+      socials: [
+        ['YouTube', 'https://www.youtube.com/@sadeepatech'],
+        ['Telegram', 'https://t.me/SADEEPA_TECH'],
+        ['WhatsApp', 'https://whatsapp.com/channel/0029VbD0ZsEA2pLKPEYSQd2w'],
+        ['LinkedIn', 'https://www.linkedin.com/in/sadeepa-lakshan/'],
+        ['GitHub', 'https://github.com/sadeepas'],
+        ['Blog', 'https://sadeepatech.blogspot.com/']
+      ],
+      footer: 'Design. Code. Create.'
+    };
+
+    const TAB_META = {
+      dashboard: ['Dashboard overview', 'Manage your portfolio content from one self-contained workspace.'],
+      profile: ['Profile & About', 'Update your hero details, bio story, and KPI statistics.'],
+      projects: ['Projects library', 'Add, filter, and organize your portfolio works and external links.'],
+      skills: ['Skills & Proficiency', 'Manage technical and creative skill cards and mastery percentages.'],
+      services: ['Services', 'Maintain service offerings shown in the main portfolio ledger.'],
+      timeline: ['Timeline milestones', 'Chronological career milestones displayed in the Journey section.'],
+      features: ['Strengths & Features', 'Highlight core workflow strengths shown under About.'],
+      contact: ['Contact & Socials', 'Update direct email, location, and social channel links.']
+    };
+
+    const $ = (id) => document.getElementById(id);
+    const clone = (v) => JSON.parse(JSON.stringify(v));
+    const esc = (v) => String(v ?? '').replace(/[&<>"']/g, (ch) => ({
+      '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+    }[ch]));
+
+    function normalizeState(raw) {
+      const base = clone(starter);
+      if (!raw || typeof raw !== 'object') return base;
+      const s = {
+        ...base,
+        ...raw,
+        schemaVersion: 2,
+        contact: { ...base.contact, ...(raw.contact && typeof raw.contact === 'object' ? raw.contact : {}) }
+      };
+      s.bio = Array.isArray(raw.bio) ? [raw.bio[0] ?? '', raw.bio[1] ?? '', raw.bio[2] ?? ''] : base.bio;
+      s.stats = Array.isArray(raw.stats) ? raw.stats.map((r) => [String(r?.[0] ?? ''), String(r?.[1] ?? '')]) : base.stats;
+      s.skills = Array.isArray(raw.skills)
+        ? raw.skills.map((r) => [String(r?.[0] ?? ''), String(r?.[1] ?? ''), Math.max(0, Math.min(100, Number(r?.[2]) || 0)), String(r?.[3] || 'palette')])
+        : base.skills;
+      s.projects = Array.isArray(raw.projects)
+        ? raw.projects.map((p) => [
+            String(p?.[0] ?? ''), String(p?.[1] ?? ''), String(p?.[2] ?? 'Frontend Web Development'),
+            String(p?.[3] ?? ''), String(p?.[4] ?? ''), String(p?.[5] ?? ''),
+            String(p?.[6] ?? ''), String(p?.[7] ?? '')
+          ])
+        : base.projects;
+      s.services = Array.isArray(raw.services)
+        ? raw.services.map((r) => [String(r?.[0] ?? ''), String(r?.[1] ?? ''), String(r?.[2] || '◈')])
+        : base.services;
+      s.timeline = Array.isArray(raw.timeline)
+        ? raw.timeline.map((r) => [String(r?.[0] ?? ''), String(r?.[1] ?? ''), String(r?.[2] ?? '')])
+        : base.timeline;
+      s.features = Array.isArray(raw.features)
+        ? raw.features.map((r) => [String(r?.[0] ?? ''), String(r?.[1] ?? ''), String(r?.[2] || 'palette')])
+        : base.features;
+      s.socials = Array.isArray(raw.socials)
+        ? raw.socials.map((r) => [String(r?.[0] ?? ''), String(r?.[1] ?? '')])
+        : base.socials;
+      return s;
+    }
+
+    function loadInitialState() {
+      try {
+        const raw = JSON.parse(localStorage.getItem(KEY) || 'null');
+        return normalizeState(raw);
+      } catch {
+        return clone(starter);
+      }
+    }
+
+    let state = loadInitialState();
+    let isDirty = false;
+    let toastTimer = null;
+
+    function showToast(msg, isError = false) {
+      const el = $('toast');
+      el.textContent = msg;
+      el.style.borderColor = isError ? 'rgba(248,113,113,.5)' : 'var(--accent-border)';
+      el.style.color = isError ? 'var(--danger)' : 'var(--ink)';
+      el.classList.add('show');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => el.classList.remove('show'), 2800);
+    }
+
+    function setDirty(dirty) {
+      isDirty = dirty;
+      const status = $('saveStatus');
+      status.innerHTML = dirty
+        ? '<span class="dot dirty"></span>Unsaved changes'
+        : '<span class="dot"></span>All changes saved';
+    }
+
+    function saveState() {
+      try {
+        state.schemaVersion = 2;
+        localStorage.setItem(KEY, JSON.stringify(state));
+        setDirty(false);
+        showToast('Saved! Changes are live on the portfolio.');
+        return true;
+      } catch (err) {
+        showToast('Failed to save to browser storage: ' + (err?.message || 'Storage error'), true);
+        return false;
+      }
+    }
+
+    function switchTab(tab) {
+      if (!TAB_META[tab]) tab = 'dashboard';
+      document.querySelectorAll('.pane').forEach((p) => p.classList.toggle('active', p.id === `pane-${tab}`));
+      document.querySelectorAll('.nav-btn[data-tab]').forEach((b) => b.classList.toggle('active', b.dataset.tab === tab));
+      $('pageTitle').textContent = TAB_META[tab][0];
+      $('pageSub').textContent = TAB_META[tab][1];
+      $('sidebar').classList.remove('open');
+    }
+
+    function renderDashboard() {
+      const cards = [
+        ['Projects', state.projects.length, 'projects'],
+        ['Skills', state.skills.length, 'skills'],
+        ['Services', state.services.length, 'services'],
+        ['Milestones', state.timeline.length, 'timeline']
+      ];
+      $('dashStats').innerHTML = cards.map(([label, count, tab]) => `
+        <button type="button" class="panel" data-tab="${tab}" style="text-align:left;cursor:pointer">
+          <span class="eyebrow">${esc(label)}</span>
+          <div class="stat-num">${count}</div>
+        </button>`).join('');
+
+      const checks = [
+        ['Hero profile & photo', Boolean(state.name.trim() && state.title.trim() && state.profileImage.trim())],
+        ['About biography (3 paragraphs)', state.bio.every((p) => String(p || '').trim().length > 10)],
+        ['KPI stats configured (4+)', state.stats.length >= 4],
+        ['Projects library (3+ items)', state.projects.length >= 3],
+        ['Skills & proficiency (3+ items)', state.skills.length >= 3],
+        ['Services offered (3+ items)', state.services.length >= 3],
+        ['Timeline milestones (3+ items)', state.timeline.length >= 3],
+        ['Contact email & location', Boolean(state.contact.email.trim() && state.contact.location.trim())],
+        ['Social channels (3+ links)', state.socials.filter((s) => s[0].trim() && s[1].trim()).length >= 3]
+      ];
+      const passed = checks.filter((c) => c[1]).length;
+      const pct = Math.round((passed / checks.length) * 100);
+
+      $('healthList').innerHTML = checks.map(([label, ok]) => `
+        <div class="check-row">
+          <span>${esc(label)}</span>
+          <strong class="${ok ? 'ok' : 'warn'}">${ok ? 'Ready' : 'Needs info'}</strong>
+        </div>`).join('');
+      $('healthPct').textContent = `${pct}%`;
+      $('healthBar').style.width = `${pct}%`;
+    }
+
+    function renderProfile() {
+      document.querySelectorAll('[data-bind]').forEach((el) => {
+        el.value = state[el.dataset.bind] ?? '';
+      });
+      document.querySelectorAll('[data-bio]').forEach((el) => {
+        el.value = state.bio[Number(el.dataset.bio)] ?? '';
+      });
+      $('statsEditor').innerHTML = state.stats.map(([label, val], i) => `
+        <div class="card">
+          <label>Label<input class="field" data-arr="stats" data-idx="${i}" data-col="0" value="${esc(label)}"></label>
+          <label>Value<input class="field" data-arr="stats" data-idx="${i}" data-col="1" value="${esc(val)}"></label>
+          <button class="btn btn-danger" type="button" data-del="stats" data-idx="${i}">Remove</button>
+        </div>`).join('');
+    }
+
+    function renderProjects() {
+      const filterEl = $('projFilter');
+      const prevFilter = filterEl.value || 'all';
+      const cats = [...new Set([...DEFAULT_CATEGORIES, ...state.projects.map((p) => p[2]).filter(Boolean)])];
+      filterEl.innerHTML = '<option value="all">All categories</option>' +
+        cats.map((c) => `<option value="${esc(c)}">${esc(c)}</option>`).join('');
+      filterEl.value = cats.includes(prevFilter) ? prevFilter : 'all';
+
+      const q = ($('projSearch').value || '').trim().toLowerCase();
+      const cat = filterEl.value;
+      const rows = state.projects
+        .map((p, idx) => ({ p, idx }))
+        .filter(({ p }) => (cat === 'all' || p[2] === cat) && (!q || `${p[0]} ${p[1]} ${p[2]} ${p[3]}`.toLowerCase().includes(q)));
+
+      if (!rows.length) {
+        $('projectsEditor').innerHTML = '<div class="card" style="grid-column:1/-1;text-align:center;color:var(--muted)">No matching projects found. Try clearing the search or category filter.</div>';
+        return;
+      }
+
+      $('projectsEditor').innerHTML = rows.map(({ p, idx }) => {
+        const [title, shortDesc, category, tools, cover, fullDesc, gallery, url] = p;
+        const catOptions = [...new Set([...cats, category].filter(Boolean))]
+          .map((c) => `<option value="${esc(c)}"${c === category ? ' selected' : ''}>${esc(c)}</option>`).join('');
+        return `
+          <div class="card" data-proj-card="${idx}">
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:8px">
+              <span class="eyebrow">Project #${idx + 1}</span>
+              <button class="btn btn-danger" type="button" data-del="projects" data-idx="${idx}">Delete</button>
+            </div>
+            ${cover ? `<img class="thumb" src="${esc(cover)}" alt="${esc(title)} preview">` : '<div class="thumb" style="display:grid;place-items:center;color:var(--muted);font-size:12px">No cover image</div>'}
+            <label>Title<input class="field" data-arr="projects" data-idx="${idx}" data-col="0" value="${esc(title)}"></label>
+            <div class="grid-2">
+              <label>Category<select class="field" data-arr="projects" data-idx="${idx}" data-col="2">${catOptions}</select></label>
+              <label>Tools / Tags<input class="field" data-arr="projects" data-idx="${idx}" data-col="3" value="${esc(tools)}"></label>
+            </div>
+            <label>Short Description<textarea class="field" rows="2" data-arr="projects" data-idx="${idx}" data-col="1">${esc(shortDesc)}</textarea></label>
+            <label>Full Case / Modal Description<textarea class="field" rows="2" data-arr="projects" data-idx="${idx}" data-col="5">${esc(fullDesc)}</textarea></label>
+            <div class="grid-2">
+              <label>Cover Image Path / URL<input class="field" data-arr="projects" data-idx="${idx}" data-col="4" data-thumb-input="${idx}" value="${esc(cover)}"></label>
+              <label>Gallery Image(s)<input class="field" data-arr="projects" data-idx="${idx}" data-col="6" value="${esc(gallery)}"></label>
+            </div>
+            <label>Live URL (optional)<input class="field" type="url" placeholder="https://..." data-arr="projects" data-idx="${idx}" data-col="7" value="${esc(url)}"></label>
+          </div>`;
+      }).join('');
+    }
+
+    function renderSkills() {
+      $('skillsEditor').innerHTML = state.skills.map(([name, tools, pct, iconKey], i) => {
+        const clamped = Math.max(0, Math.min(100, Number(pct) || 0));
+        const opts = ICON_CHOICES.map(([val, lbl]) => `<option value="${val}"${iconKey === val ? ' selected' : ''}>${lbl}</option>`).join('');
+        return `
+          <div class="card">
+            <div style="display:flex;justify-content:space-between;align-items:center">
+              <span class="eyebrow">Skill #${i + 1}</span>
+              <button class="btn btn-danger" type="button" data-del="skills" data-idx="${i}">Remove</button>
+            </div>
+            <label>Skill Name<input class="field" data-arr="skills" data-idx="${i}" data-col="0" value="${esc(name)}"></label>
+            <label>Tools / Stack<input class="field" data-arr="skills" data-idx="${i}" data-col="1" value="${esc(tools)}"></label>
+            <div class="grid-2">
+              <label>Proficiency (%)<input class="field" type="number" min="0" max="100" data-arr="skills" data-idx="${i}" data-col="2" value="${clamped}"></label>
+              <label>Icon<select class="field" data-arr="skills" data-idx="${i}" data-col="3">${opts}</select></label>
+            </div>
+            <div class="bar"><span data-skill-bar="${i}" style="width:${clamped}%"></span></div>
+          </div>`;
+      }).join('');
+    }
+
+    function renderServices() {
+      $('servicesEditor').innerHTML = state.services.map(([title, desc, glyph], i) => `
+        <div class="card">
+          <div style="display:flex;justify-content:space-between;align-items:center">
+            <span class="eyebrow">Service #${i + 1}</span>
+            <button class="btn btn-danger" type="button" data-del="services" data-idx="${i}">Remove</button>
+          </div>
+          <label>Service Title<input class="field" data-arr="services" data-idx="${i}" data-col="0" value="${esc(title)}"></label>
+          <label>Description<textarea class="field" rows="3" data-arr="services" data-idx="${i}" data-col="1">${esc(desc)}</textarea></label>
+          <label>Badge / Symbol<input class="field" data-arr="services" data-idx="${i}" data-col="2" value="${esc(glyph || '◈')}"></label>
+        </div>`).join('');
+    }
+
+    function renderTimeline() {
+      $('timelineEditor').innerHTML = state.timeline.map(([year, title, desc], i) => `
+        <div class="card">
+          <div style="display:flex;justify-content:space-between;align-items:center">
+            <span class="eyebrow">Milestone #${i + 1}</span>
+            <button class="btn btn-danger" type="button" data-del="timeline" data-idx="${i}">Remove</button>
+          </div>
+          <div class="grid-2">
+            <label>Year<input class="field" data-arr="timeline" data-idx="${i}" data-col="0" value="${esc(year)}"></label>
+            <label>Milestone Title<input class="field" data-arr="timeline" data-idx="${i}" data-col="1" value="${esc(title)}"></label>
+          </div>
+          <label>Description<textarea class="field" rows="2" data-arr="timeline" data-idx="${i}" data-col="2">${esc(desc)}</textarea></label>
+        </div>`).join('');
+    }
+
+    function renderFeatures() {
+      $('featuresEditor').innerHTML = state.features.map(([title, desc, iconKey], i) => {
+        const opts = ICON_CHOICES.map(([val, lbl]) => `<option value="${val}"${iconKey === val ? ' selected' : ''}>${lbl}</option>`).join('');
+        return `
+          <div class="card">
+            <div style="display:flex;justify-content:space-between;align-items:center">
+              <span class="eyebrow">Feature #${i + 1}</span>
+              <button class="btn btn-danger" type="button" data-del="features" data-idx="${i}">Remove</button>
+            </div>
+            <label>Title<input class="field" data-arr="features" data-idx="${i}" data-col="0" value="${esc(title)}"></label>
+            <label>Description<textarea class="field" rows="3" data-arr="features" data-idx="${i}" data-col="1">${esc(desc)}</textarea></label>
+            <label>Icon<select class="field" data-arr="features" data-idx="${i}" data-col="2">${opts}</select></label>
+          </div>`;
+      }).join('');
+    }
+
+    function renderContact() {
+      document.querySelectorAll('[data-contact]').forEach((el) => {
+        el.value = state.contact[el.dataset.contact] ?? '';
+      });
+      $('socialEditor').innerHTML = state.socials.map(([label, url], i) => `
+        <div class="card">
+          <div style="display:flex;justify-content:space-between;align-items:center">
+            <span class="eyebrow">Social #${i + 1}</span>
+            <button class="btn btn-danger" type="button" data-del="socials" data-idx="${i}">Remove</button>
+          </div>
+          <div class="grid-2">
+            <label>Platform<input class="field" data-arr="socials" data-idx="${i}" data-col="0" value="${esc(label)}"></label>
+            <label>URL<input class="field" type="url" data-arr="socials" data-idx="${i}" data-col="1" value="${esc(url)}"></label>
+          </div>
+        </div>`).join('');
+    }
+
+    function renderAll() {
+      renderDashboard();
+      renderProfile();
+      renderProjects();
+      renderSkills();
+      renderServices();
+      renderTimeline();
+      renderFeatures();
+      renderContact();
+    }
+
+    function openPreview() {
+      $('previewBody').innerHTML = `
+        <div style="display:grid;gap:16px">
+          <div class="card">
+            <span class="eyebrow">${esc(state.availability)}</span>
+            <h3 style="margin:0;font-family:'Space Grotesk',sans-serif;font-size:24px">${esc(state.name)}</h3>
+            <div style="color:var(--accent);font-size:13px">${esc(state.title)}</div>
+            <p style="margin:0;color:var(--ink-2);font-size:13px">${esc(state.tagline)}</p>
+          </div>
+          <div class="grid-4">
+            ${state.stats.map(([l, v]) => `<div class="card"><span class="eyebrow">${esc(l)}</span><strong style="font-size:20px">${esc(v)}</strong></div>`).join('')}
+          </div>
+          <div class="card">
+            <span class="eyebrow">Featured Projects (${state.projects.length})</span>
+            <div class="grid-2">
+              ${state.projects.slice(0, 4).map((p) => `
+                <div style="padding:10px;border:1px solid var(--border);border-radius:10px;background:var(--bg)">
+                  <strong style="font-size:13px;display:block">${esc(p[0])}</strong>
+                  <span style="font-size:11px;color:var(--accent)">${esc(p[2])}</span>
+                </div>`).join('')}
+            </div>
+          </div>
+          <div class="card">
+            <span class="eyebrow">Contact &amp; Footer</span>
+            <div style="font-size:13px">${esc(state.contact.email)} • ${esc(state.contact.location)}</div>
+            <div style="font-size:12px;color:var(--muted)">${esc(state.footer)}</div>
+          </div>
+        </div>`;
+      $('previewOverlay').classList.add('open');
+    }
+
+    function closePreview() {
+      $('previewOverlay').classList.remove('open');
+    }
+
+    // Event Delegation & Bindings
+    document.addEventListener('click', (e) => {
+      const tabTarget = e.target.closest('[data-tab]');
+      if (tabTarget) {
+        if (tabTarget.tagName === 'A') e.preventDefault();
+        switchTab(tabTarget.dataset.tab);
+        return;
+      }
+
+      const addBtn = e.target.closest('[data-add]');
+      if (addBtn) {
+        const type = addBtn.dataset.add;
+        if (type === 'stats') { state.stats.push(['New Metric', '10+']); renderProfile(); }
+        else if (type === 'projects') {
+          $('projSearch').value = '';
+          $('projFilter').value = 'all';
+          state.projects.unshift(['New Project', 'Short summary of the project.', 'Frontend Web Development', 'HTML • CSS • JavaScript', '', '', '', '']);
+          renderProjects();
+        }
+        else if (type === 'skills') { state.skills.push(['New Skill', 'Tools • Stack', 80, 'palette']); renderSkills(); }
+        else if (type === 'services') { state.services.push(['New Service', 'Describe what this service delivers.', '◈']); renderServices(); }
+        else if (type === 'timeline') { state.timeline.unshift([String(new Date().getFullYear()), 'New Milestone', 'Describe this achievement.']); renderTimeline(); }
+        else if (type === 'features') { state.features.push(['New Strength', 'Describe how this benefits clients.', 'rocket']); renderFeatures(); }
+        else if (type === 'socials') { state.socials.push(['Website', 'https://']); renderContact(); }
+        renderDashboard();
+        setDirty(true);
+        showToast('Item added — click Save changes to publish.');
+        return;
+      }
+
+      const delBtn = e.target.closest('[data-del]');
+      if (delBtn) {
+        const arr = delBtn.dataset.del;
+        const idx = Number(delBtn.dataset.idx);
+        if (!Array.isArray(state[arr]) || idx < 0 || idx >= state[arr].length) return;
+        state[arr].splice(idx, 1);
+        renderAll();
+        setDirty(true);
+        showToast('Item removed.');
+      }
+    });
+
+    document.addEventListener('input', (e) => {
+      const el = e.target;
+      if (el.matches('[data-bind]')) {
+        state[el.dataset.bind] = el.value;
+        renderDashboard();
+        setDirty(true);
+      } else if (el.matches('[data-bio]')) {
+        state.bio[Number(el.dataset.bio)] = el.value;
+        renderDashboard();
+        setDirty(true);
+      } else if (el.matches('[data-contact]')) {
+        state.contact[el.dataset.contact] = el.value;
+        renderDashboard();
+        setDirty(true);
+      } else if (el.matches('[data-arr]')) {
+        const arr = el.dataset.arr;
+        const idx = Number(el.dataset.idx);
+        const col = Number(el.dataset.col);
+        if (!state[arr]?.[idx]) return;
+        let val = el.value;
+        if (arr === 'skills' && col === 2) {
+          val = Math.max(0, Math.min(100, Number(val) || 0));
+          const bar = document.querySelector(`[data-skill-bar="${idx}"]`);
+          if (bar) bar.style.width = `${val}%`;
+        }
+        state[arr][idx][col] = val;
+        if (el.matches('[data-thumb-input]')) {
+          const card = el.closest('[data-proj-card]');
+          const img = card?.querySelector('img.thumb');
+          if (img && val.trim()) img.src = val.trim();
+        }
+        renderDashboard();
+        setDirty(true);
+      }
+    });
+
+    document.addEventListener('change', (e) => {
+      const el = e.target;
+      if (el.matches('select[data-arr]')) {
+        const arr = el.dataset.arr;
+        const idx = Number(el.dataset.idx);
+        const col = Number(el.dataset.col);
+        if (state[arr]?.[idx]) {
+          state[arr][idx][col] = el.value;
+          setDirty(true);
+        }
+      }
+    });
+
+    $('projSearch').addEventListener('input', renderProjects);
+    $('projFilter').addEventListener('change', renderProjects);
+    $('openSide').addEventListener('click', () => $('sidebar').classList.toggle('open'));
+    $('saveBtn').addEventListener('click', saveState);
+    $('previewBtn').addEventListener('click', openPreview);
+    $('closePreview').addEventListener('click', closePreview);
+    $('previewOverlay').addEventListener('click', (e) => {
+      if (e.target === $('previewOverlay')) closePreview();
+    });
+
+    $('backupBtn').addEventListener('click', () => {
+      const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `sadeepa-portfolio-backup-${new Date().toISOString().slice(0, 10)}.json`;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 500);
+      showToast('Backup JSON downloaded.');
+    });
+
+    $('restoreBtn').addEventListener('click', () => $('restoreInput').click());
+    $('restoreInput').addEventListener('change', async (e) => {
+      const file = e.target.files?.[0];
+      e.target.value = '';
+      if (!file) return;
+      try {
+        const parsed = JSON.parse(await file.text());
+        state = normalizeState(parsed);
+        renderAll();
+        saveState();
+        showToast('Backup restored and saved!');
+      } catch {
+        showToast('Invalid JSON backup file.', true);
+      }
+    });
+
+    $('resetBtn').addEventListener('click', () => {
+      if (!confirm('Reset all portfolio content back to the original starter data?')) return;
+      state = clone(starter);
+      try { localStorage.removeItem(KEY); } catch {}
+      renderAll();
+      setDirty(false);
+      showToast('Reset to starter content.');
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        closePreview();
+        $('sidebar').classList.remove('open');
+      } else if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 's') {
+        e.preventDefault();
+        saveState();
+      }
+    });
+
+    window.addEventListener('beforeunload', (e) => {
+      if (isDirty) {
+        e.preventDefault();
+        e.returnValue = '';
+      }
+    });
+
+    renderAll();
+    setDirty(false);
+  </script>
+</body>
+</html>
+        
