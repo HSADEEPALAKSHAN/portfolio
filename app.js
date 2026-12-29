@@ -54,7 +54,7 @@ const defaultData = {
   stats: [
     ['Projects', '45+'],
     ['Clients', '15+'],
-    ['Skills', '6+'],
+    ['Skills', '5+'],
     ['YouTube', '100+ videos']
   ],
   skills: [
@@ -62,8 +62,7 @@ const defaultData = {
     ['Video Editing', 'Premiere Pro • After Effects • CapCut', 88, 'video'],
     ['Frontend Development', 'HTML • CSS • JavaScript • React', 90, 'code'],
     ['Mobile App Development', 'Android APK • PWA • Chart.js • Offline AI', 88, 'code'],
-    ['Arduino & ESP32 IoT', 'C++ • WebSockets • ESP-NOW • BLE', 90, 'rocket'],
-    ['Photography', 'Macro • Botanical • Heritage • Night Lights', 86, 'palette']
+    ['Arduino & ESP32 IoT', 'C++ • WebSockets • ESP-NOW • BLE', 90, 'rocket']
   ],
   projects: [
     // [title, shortDesc, category, tools, cover, fullDesc, gallery, liveUrl]
@@ -592,8 +591,8 @@ const PORTFOLIO_CATEGORIES = [
     id: 'graphic',
     title: 'Graphic Design',
     image: 'MAIN GRAPIC DESING PHOTO.png',
-    description: 'Branding, promotional design, apparel and social visuals organized across 10 browsable galleries.',
-    stat: '10 collections • 70 works'
+    description: 'Product packaging, branding, promotional design, apparel and social visuals organized across 15 browsable galleries.',
+    stat: '15 collections • 155 works'
   },
   {
     id: 'frontend',
@@ -625,9 +624,9 @@ const PORTFOLIO_CATEGORIES = [
   },
   {
     id: 'photography',
-    title: 'Photography Project',
+    title: 'Photography Project (Hobby)',
     image: 'photo-01-white-orchid-dew.webp',
-    description: 'Macro insects, orchids & tropical blooms, Sri Lankan heritage landmarks and illuminated festival nights.',
+    description: 'Personal hobby only — macro insects, orchids & tropical blooms, Sri Lankan heritage landmarks and illuminated festival nights.',
     stat: '4 collections • 32 photos'
   }
 ];
@@ -895,6 +894,63 @@ public:
 
 const GRAPHIC_COLLECTIONS = [
   {
+    title: 'Product Packaging — Dehydrated & Dried Fruits',
+    tag: 'Product Design',
+    description: 'MCS Vita Nature stand-up pouch packaging, promotional hero banners and product visuals for sun-dried Mango, Banana, Papaya and Pineapple slices.',
+    images: [
+      'vita-dried-fruits-01.webp', 'vita-dried-fruits-02.webp', 'vita-dried-fruits-03.webp', 'vita-dried-fruits-04.webp',
+      'vita-dried-fruits-05.webp', 'vita-dried-fruits-06.webp', 'vita-dried-fruits-07.webp', 'vita-dried-fruits-08.webp',
+      'vita-dried-fruits-09.webp', 'vita-dried-fruits-10.webp', 'vita-dried-fruits-11.webp', 'vita-dried-fruits-12.webp',
+      'vita-dried-fruits-13.webp', 'vita-dried-fruits-14.webp', 'vita-dried-fruits-15.webp', 'vita-dried-fruits-16.webp'
+    ]
+  },
+  {
+    title: 'Product Packaging — Green Nutrition & Herbal Powders',
+    tag: 'Product Design',
+    description: 'MCS Vita Nature botanical pouch packaging, widescreen banners and floating ingredient visuals for Moringa, Gotukola, Curry Leaf and green nutrition blends.',
+    images: [
+      'vita-green-nutrition-01.webp', 'vita-green-nutrition-02.webp', 'vita-green-nutrition-03.webp', 'vita-green-nutrition-04.webp',
+      'vita-green-nutrition-05.webp', 'vita-green-nutrition-06.webp', 'vita-green-nutrition-07.webp', 'vita-green-nutrition-08.webp',
+      'vita-green-nutrition-09.webp', 'vita-green-nutrition-10.webp', 'vita-green-nutrition-11.webp', 'vita-green-nutrition-12.webp',
+      'vita-green-nutrition-13.webp', 'vita-green-nutrition-14.webp', 'vita-green-nutrition-15.webp', 'vita-green-nutrition-16.webp',
+      'vita-green-nutrition-17.webp', 'vita-green-nutrition-18.webp', 'vita-green-nutrition-19.webp', 'vita-green-nutrition-20.webp',
+      'vita-green-nutrition-21.webp'
+    ]
+  },
+  {
+    title: 'Product Packaging — Natural Fruit Powders',
+    tag: 'Product Design',
+    description: 'MCS Vita Nature pouch packaging designs, showcase banners and product visuals for natural Mango, Banana, Papaya and Pineapple fruit powders.',
+    images: [
+      'vita-fruit-powders-01.webp', 'vita-fruit-powders-02.webp', 'vita-fruit-powders-03.webp', 'vita-fruit-powders-04.webp',
+      'vita-fruit-powders-05.webp', 'vita-fruit-powders-06.webp', 'vita-fruit-powders-07.webp', 'vita-fruit-powders-08.webp',
+      'vita-fruit-powders-09.webp', 'vita-fruit-powders-10.webp', 'vita-fruit-powders-11.webp', 'vita-fruit-powders-12.webp',
+      'vita-fruit-powders-13.webp', 'vita-fruit-powders-14.webp', 'vita-fruit-powders-15.webp', 'vita-fruit-powders-16.webp'
+    ]
+  },
+  {
+    title: 'Product Packaging — Fresh Fruit Pieces',
+    tag: 'Product Design',
+    description: 'MCS Vita Nature retail pouch packaging, display banners and fresh-cut fruit visuals for Mango, Banana, Papaya and Pineapple pieces.',
+    images: [
+      'vita-fruit-products-01.webp', 'vita-fruit-products-02.webp', 'vita-fruit-products-03.webp', 'vita-fruit-products-04.webp',
+      'vita-fruit-products-05.webp', 'vita-fruit-products-06.webp', 'vita-fruit-products-07.webp', 'vita-fruit-products-08.webp',
+      'vita-fruit-products-09.webp', 'vita-fruit-products-10.webp', 'vita-fruit-products-11.webp', 'vita-fruit-products-12.webp',
+      'vita-fruit-products-13.webp', 'vita-fruit-products-14.webp', 'vita-fruit-products-15.webp', 'vita-fruit-products-16.webp'
+    ]
+  },
+  {
+    title: 'Product Packaging — Natural & Organic Beverages',
+    tag: 'Product Design',
+    description: 'MCS Vita Nature glass bottle label designs, hero banners and splash visuals for 100% pure Mango, Banana, Papaya and Pineapple juices.',
+    images: [
+      'vita-organic-beverages-01.webp', 'vita-organic-beverages-02.webp', 'vita-organic-beverages-03.webp', 'vita-organic-beverages-04.webp',
+      'vita-organic-beverages-05.webp', 'vita-organic-beverages-06.webp', 'vita-organic-beverages-07.webp', 'vita-organic-beverages-08.webp',
+      'vita-organic-beverages-09.webp', 'vita-organic-beverages-10.webp', 'vita-organic-beverages-11.webp', 'vita-organic-beverages-12.webp',
+      'vita-organic-beverages-13.webp', 'vita-organic-beverages-14.webp', 'vita-organic-beverages-15.webp', 'vita-organic-beverages-16.webp'
+    ]
+  },
+  {
     title: 'Business Card',
     tag: 'Print',
     description: 'Professional business-card layouts that keep contact details clear, polished and ready for print.',
@@ -1010,12 +1066,11 @@ const COMPARISONS = [
 ];
 
 const SKILL_EXTRAS = {
-  'Graphic Design': ['Logo & Branding', 'YouTube Thumbnails', 'T-Shirt & Merch', 'Social Media Design'],
+  'Graphic Design': ['Product Packaging', 'Logo & Branding', 'YouTube Thumbnails', 'T-Shirt & Merch'],
   'Video Editing': ['Video Editing', 'Motion Graphics', 'Titles & Captions', 'Sound Design'],
   'Frontend Development': ['HTML, CSS & JS', 'Blogger & Email UI', 'AI Web Tools', 'Responsive Design'],
   'Mobile App Development': ['9 Android APKs', 'Offline AI & OCR', 'LKR Finance Tools', 'Chart.js & PDF'],
-  'Arduino & ESP32 IoT': ['ESP32-C3 Cars', 'FocusOS TFT Clock', 'YETI Desk Pet', 'Schematics & Code'],
-  'Photography': ['Macro Insects', 'Orchids & Flora', 'Heritage Sites', 'Night Festivals']
+  'Arduino & ESP32 IoT': ['ESP32-C3 Cars', 'FocusOS TFT Clock', 'YETI Desk Pet', 'Schematics & Code']
 };
 
 const PACKAGES = [
@@ -1095,7 +1150,7 @@ function loadRuntimeData() {
     s[0] === 'Blog' ? ['Blog', 'https://sadeepatech.blogspot.com/'] : s
   );
 
-  const hiddenSkills = ['Logo & Branding', 'YouTube Thumbnails', 'T-Shirt Design'];
+  const hiddenSkills = ['Logo & Branding', 'YouTube Thumbnails', 'T-Shirt Design', 'Photography'];
   const hiddenProjects = [
     'Modern SaaS Landing Page', 'YouTube Channel Branding', 'Animated Logo Reveal',
     'E-commerce T-Shirt Collection', 'Tech Brand Identity', 'Gaming Thumbnail Pack',
@@ -1523,7 +1578,7 @@ function switchPortfolioTab(tabId, scrollToSection = false) {
       searchInput.value = '';
       renderGraphicCollections('');
     } else if (tabId === 'photography') {
-      $('portfolioViewHeader').innerHTML = '<h3>Photography Project</h3><p>Nature, macro insects, orchids, heritage landmarks &amp; festival night lights. Click any gallery to inspect in full screen.</p>';
+      $('portfolioViewHeader').innerHTML = '<h3>Photography Project (Personal Hobby)</h3><p>Captured purely as a hobby — not offered as a commercial service. Click any gallery to inspect in full screen.</p>';
       searchWrap.hidden = false;
       searchInput.placeholder = 'Search photography (e.g. Macro, Orchid, Heritage)...';
       searchInput.value = '';
@@ -1606,7 +1661,7 @@ function renderSkillsAndFeatures() {
   $('skillsGrid').innerHTML = data.skills.map(([name, tools, pct, iconKey]) => {
     const extras = SKILL_EXTRAS[name] || [];
     const isGraphic = name === 'Graphic Design';
-    const actionLabel = isGraphic ? 'Explore 10 services →' : 'View projects →';
+    const actionLabel = isGraphic ? `Explore ${GRAPHIC_COLLECTIONS.length} services →` : 'View projects →';
     const clamped = Math.max(0, Math.min(100, Number(pct) || 0));
     return `
       <button type="button" class="skill-card reveal" data-skill="${esc(name)}">
@@ -1759,12 +1814,14 @@ function openCollectionModal(index, trigger, sourceList = GRAPHIC_COLLECTIONS, c
   $('modalExtraLinks').hidden = true;
   $('modalPinout').hidden = true;
   $('modalCodeWrap').hidden = true;
+  const isPhoto = categoryPrefix === 'PHOTOGRAPHY';
+  $('modalQuoteBtn').hidden = isPhoto;
   $('modalQuoteBtn').onclick = () => {
     closeDialog($('modal'));
-    prefillContact(`${categoryPrefix === 'PHOTOGRAPHY' ? 'Photography' : 'Design'} Inquiry: ${col.title}`);
+    prefillContact(`Design Inquiry: ${col.title}`);
   };
   $('modalTags').innerHTML = `
-    <span class="tag">${col.images.length} ${categoryPrefix === 'PHOTOGRAPHY' ? 'photo' : 'design'}${col.images.length > 1 ? 's' : ''}</span>
+    <span class="tag">${col.images.length} ${isPhoto ? 'photo' : 'design'}${col.images.length > 1 ? 's' : ''}</span>
     <span class="tag">${esc(col.tag)}</span>
     <span class="tag">Click any preview to zoom</span>`;
 
@@ -1856,6 +1913,7 @@ function openProjectModal(index, trigger) {
     $('modalCodeText').textContent = '';
   }
 
+  $('modalQuoteBtn').hidden = false;
   $('modalQuoteBtn').onclick = () => {
     closeDialog($('modal'));
     prefillContact(`Project Inquiry: ${title}`);
@@ -2236,7 +2294,6 @@ function bindEvents() {
       else if (name === 'Frontend Development') switchPortfolioTab('frontend', true);
       else if (name === 'Mobile App Development') switchPortfolioTab('mobile', true);
       else if (name === 'Arduino & ESP32 IoT') switchPortfolioTab('electronics', true);
-      else if (name === 'Photography') switchPortfolioTab('photography', true);
       return;
     }
 
