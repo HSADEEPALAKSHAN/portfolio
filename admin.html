@@ -4,6 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="theme-color" content="#0A0A0B">
+  <meta name="robots" content="noindex,nofollow">
   <title>SADEEPA TECH — Portfolio Studio</title>
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%230A0A0B'/%3E%3Crect x='2' y='2' width='96' height='96' rx='20' fill='none' stroke='%2322D3EE' stroke-opacity='0.28' stroke-width='2.5'/%3E%3Cpath d='M58 15 40 17Q30 18 24 26L18 36Q13 43 19 49L34 64 54 61 36 40Z' fill='%23F5F5F7'/%3E%3Cpath d='M65 14 86 11 68 32 47 35Z' fill='%2322D3EE'/%3E%3Cpath d='M42 85 60 83Q70 82 76 74L82 64Q87 57 81 51L66 36 46 39 64 60Z' fill='%23F5F5F7'/%3E%3Cpath d='M35 86 14 89 32 68 53 65Z' fill='%2322D3EE'/%3E%3C/svg%3E">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -347,14 +348,14 @@
     const starter = {
       schemaVersion: 3,
       name: 'Sadeepa Lakshan',
-      title: 'Graphic Designer • Video Editor • Frontend Developer • Creative Visual Artist',
-      tagline: 'I turn ideas into striking visuals, memorable brands and fast, beautiful digital experiences.',
+      title: 'Creative Developer & Visual Designer',
+      tagline: 'I design brand identities, edit videos and build web and mobile apps in Sri Lanka.',
       availability: 'Available for freelance',
       profileImage: 'sadeepa-profile.png',
       bio: [
-        "I'm Sadeepa Lakshan, a multidisciplinary creative focused on graphic design, video editing, branding and frontend development.",
-        'I enjoy combining visual storytelling with technology to build work that looks polished, communicates clearly and feels modern.',
-        'My goal is simple: create useful, memorable digital experiences that help ideas stand out.'
+        "I’m Sadeepa Lakshan. I started with graphic design in 2021 and picked up video editing a year later.",
+        'On Sadeepa Tech, I use both skills to explain the electronics and software I build, from Arduino circuits to web interfaces.',
+        'FocusOS brings those interests together. A physical ESP32 desk clock tracks focus sessions, and its companion app turns them into a study history.'
       ],
       stats: [
         ['Projects', '25+'],
@@ -571,7 +572,18 @@
       '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
     }[ch]));
 
-    function normalizeState(raw) {
+    function validBackup(value) {
+  if (!value || typeof value !== 'object' || !Array.isArray(value.projects)) return false;
+  const text = x => typeof x === 'string' || typeof x === 'number';
+  const fields = ['stats','skills','projects','services','timeline','features','socials'];
+  if (!fields.every(key => value[key] === undefined || (Array.isArray(value[key]) &&
+    value[key].every(row => Array.isArray(row) && row.length >= 2 && row.every(x => x == null || text(x)))))) return false;
+  if (value.bio && (!Array.isArray(value.bio) || !value.bio.every(text))) return false;
+  if (value.contact && (typeof value.contact !== 'object' || !Object.values(value.contact).every(text))) return false;
+  return ['profileImage','name','title','tagline','availability','footer'].every(key =>
+    value[key] === undefined || typeof value[key] === 'string');
+}
+function normalizeState(raw) {
       const base = clone(starter);
       if (!raw || typeof raw !== 'object') return base;
       const s = {
@@ -1005,7 +1017,9 @@
       e.target.value = '';
       if (!file) return;
       try {
+        if (file.size > 4000000) throw new Error();
         const parsed = JSON.parse(await file.text());
+        if (!validBackup(parsed)) throw new Error();
         state = normalizeState(parsed);
         renderAll();
         saveState();
@@ -1046,4 +1060,4 @@
   </script>
 </body>
 </html>
-        
+

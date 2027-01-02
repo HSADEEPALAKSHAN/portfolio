@@ -6,11 +6,15 @@
   <meta name="description" content="Media kit for Sadeepa Lakshan — graphic designer, video editor and frontend developer.">
   <meta name="theme-color" content="#0A0A0B" id="themeColorMeta">
   <title>Sadeepa Lakshan — Media Kit</title>
+  <link rel="canonical" href="https://hsadeepalakshan.github.io/portfolio/media-kit.html">
+  <meta property="og:title" content="Sadeepa Tech | Media Kit">
+  <meta property="og:url" content="https://hsadeepalakshan.github.io/portfolio/media-kit.html">
+  <meta property="og:image" content="https://hsadeepalakshan.github.io/portfolio/sadeepa-tech-channel-logo.jpg">
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%230A0A0B'/%3E%3Crect x='2' y='2' width='96' height='96' rx='20' fill='none' stroke='%2322D3EE' stroke-opacity='0.28' stroke-width='2.5'/%3E%3Cpath d='M58 15 40 17Q30 18 24 26L18 36Q13 43 19 49L34 64 54 61 36 40Z' fill='%23F5F5F7'/%3E%3Cpath d='M65 14 86 11 68 32 47 35Z' fill='%2322D3EE'/%3E%3Cpath d='M42 85 60 83Q70 82 76 74L82 64Q87 57 81 51L66 36 46 39 64 60Z' fill='%23F5F5F7'/%3E%3Cpath d='M35 86 14 89 32 68 53 65Z' fill='%2322D3EE'/%3E%3C/svg%3E">
   <script>
     (function () {
       try {
-        if (localStorage.getItem('sadeepaTheme') === 'light') {
+        if ((localStorage.getItem('sadeepaTheme') || (matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark')) === 'light') {
           document.documentElement.classList.add('light');
           var m = document.getElementById('themeColorMeta');
           if (m) m.setAttribute('content', '#FAFAFA');
@@ -122,6 +126,8 @@
       .hero, .stats, .service, .chip { border-color: #ddd; background: #fff; }
       .contact { background: #111; color: #fff; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
     }
+  a { overflow-wrap:anywhere }
+    @media print { section, .stat { break-inside:avoid } }
   </style>
 </head>
 <body>
@@ -186,7 +192,7 @@
         <h2>Book a project or collaboration</h2>
       </div>
       <div class="contact-links">
-        <a href="mailto:sadeepapemasiri2@gmail.com">sadeepapemasiri2@gmail.com</a>
+        <a href="mailto:sadeepapemasiri2@gmail.com?subject=Sadeepa%20Tech%20collaboration">sadeepapemasiri2@gmail.com</a>
         <a href="https://wa.me/94757877836" target="_blank" rel="noopener">WhatsApp: +94 75 787 7836</a>
         <a href="https://www.youtube.com/@sadeepatech" target="_blank" rel="noopener">youtube.com/@sadeepatech</a>
         <span>Sri Lanka (UTC+5:30)</span>

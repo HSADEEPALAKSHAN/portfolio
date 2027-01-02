@@ -9,7 +9,7 @@
   <script>
     (function () {
       try {
-        if (localStorage.getItem('sadeepaTheme') === 'light') {
+        if ((localStorage.getItem('sadeepaTheme') || (matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark')) === 'light') {
           document.documentElement.classList.add('light');
           var m = document.getElementById('themeColorMeta');
           if (m) m.setAttribute('content', '#FAFAFA');
@@ -19,17 +19,17 @@
   </script>
   <meta name="robots" content="index, follow">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: https: blob:; connect-src 'self' https://formspree.io; media-src 'self'; form-action 'self' https://formspree.io mailto:; upgrade-insecure-requests">
-  <link rel="canonical" href="https://sadeepatech.github.io/portfolio/">
+  <link rel="canonical" href="https://hsadeepalakshan.github.io/portfolio/">
   <meta property="og:title" content="Sadeepa Lakshan — Creative Portfolio">
   <meta property="og:description" content="Design. Code. Create. Graphic design, video editing and modern frontend development.">
   <meta property="og:type" content="website">
-  <meta property="og:url" content="https://sadeepatech.github.io/portfolio/">
-  <meta property="og:image" content="https://sadeepatech.github.io/portfolio/sadeepa-tech-channel-logo.jpg">
+  <meta property="og:url" content="https://hsadeepalakshan.github.io/portfolio/">
+  <meta property="og:image" content="https://hsadeepalakshan.github.io/portfolio/sadeepa-tech-channel-logo.jpg">
   <meta property="og:image:alt" content="Sadeepa Lakshan creative portfolio">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Sadeepa Lakshan | Creative Portfolio">
   <meta name="twitter:description" content="Graphic design, video editing and frontend web development by Sadeepa Lakshan.">
-  <meta name="twitter:image" content="https://sadeepatech.github.io/portfolio/sadeepa-tech-channel-logo.jpg">
+  <meta name="twitter:image" content="https://hsadeepalakshan.github.io/portfolio/sadeepa-tech-channel-logo.jpg">
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%230A0A0B'/%3E%3Crect x='2' y='2' width='96' height='96' rx='20' fill='none' stroke='%2322D3EE' stroke-opacity='0.28' stroke-width='2.5'/%3E%3Cpath d='M58 15 40 17Q30 18 24 26L18 36Q13 43 19 49L34 64 54 61 36 40Z' fill='%23F5F5F7'/%3E%3Cpath d='M65 14 86 11 68 32 47 35Z' fill='%2322D3EE'/%3E%3Cpath d='M42 85 60 83Q70 82 76 74L82 64Q87 57 81 51L66 36 46 39 64 60Z' fill='%23F5F5F7'/%3E%3Cpath d='M35 86 14 89 32 68 53 65Z' fill='%2322D3EE'/%3E%3C/svg%3E">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -41,7 +41,7 @@
       "@type": "Person",
       "name": "Sadeepa Lakshan",
       "jobTitle": "Graphic Designer, Video Editor and Frontend Developer",
-      "url": "https://sadeepatech.github.io/portfolio/",
+      "url": "https://hsadeepalakshan.github.io/portfolio/",
       "sameAs": [
         "https://www.youtube.com/@sadeepatech",
         "https://www.linkedin.com/in/sadeepa-lakshan/",
@@ -55,32 +55,9 @@
       }
     }
   </script>
+<noscript><style>.reveal{opacity:1!important;transform:none!important}</style></noscript>
 </head>
-<body class="is-loading">
-  <!-- Studio Preloader / Loading Screen -->
-  <div id="sitePreloader" class="site-preloader" role="status" aria-live="polite" aria-label="Loading Sadeepa Lakshan portfolio">
-    <div class="preloader-glow" aria-hidden="true"></div>
-    <div class="preloader-inner">
-      <div class="preloader-emblem" aria-hidden="true">
-        <span class="preloader-ring"></span>
-        <svg class="preloader-logo" viewBox="0 0 100 100">
-          <path class="s-seg s-seg-1" d="M58 15 40 17Q30 18 24 26L18 36Q13 43 19 49L34 64 54 61 36 40Z" fill="currentColor"/>
-          <path class="s-seg s-seg-2" d="M65 14 86 11 68 32 47 35Z" fill="var(--accent)"/>
-          <path class="s-seg s-seg-3" d="M42 85 60 83Q70 82 76 74L82 64Q87 57 81 51L66 36 46 39 64 60Z" fill="currentColor"/>
-          <path class="s-seg s-seg-4" d="M35 86 14 89 32 68 53 65Z" fill="var(--accent)"/>
-        </svg>
-      </div>
-      <div class="preloader-brand">Sadeepa<span class="accent-dot">.</span></div>
-      <div class="preloader-meta">
-        <span class="mono-label">INITIALIZING STUDIO</span>
-        <span id="preloaderPct" class="preloader-pct">00%</span>
-      </div>
-      <div class="preloader-bar" aria-hidden="true">
-        <span id="preloaderFill" class="preloader-bar-fill"></span>
-      </div>
-    </div>
-  </div>
-
+<body class="hero-ready">
   <a href="#mainContent" class="skip-link">Skip to main content</a>
   <div class="grain-overlay" aria-hidden="true"></div>
   <div id="scrollProgress" class="scroll-progress" aria-hidden="true"></div>
@@ -159,11 +136,11 @@
           </h1>
 
           <p id="heroTitle" class="hero-role">
-            Graphic Designer • Video Editor • Frontend Developer • Creative Visual Artist
+            Creative Developer & Visual Designer
           </p>
 
           <p id="heroTagline" class="hero-lead">
-            I turn ideas into striking visuals, memorable brands and fast, beautiful digital experiences.
+            I design brand identities, edit videos and build web and mobile apps in Sri Lanka.
           </p>
 
           <div class="hero-actions">
@@ -202,7 +179,7 @@
 
       <!-- Integrated KPI Strip -->
       <div class="container">
-        <div id="stats" class="kpi-strip reveal" aria-label="Career statistics"></div>
+        <div id="stats" class="kpi-strip reveal" aria-label="Career statistics"><div class="kpi-item"><div class="kpi-num">45+</div><div class="kpi-label">Projects</div></div><div class="kpi-item"><div class="kpi-num">15+</div><div class="kpi-label">Clients</div></div><div class="kpi-item"><div class="kpi-num">5+</div><div class="kpi-label">Skills</div></div><div class="kpi-item"><div class="kpi-num">100+</div><div class="kpi-label">Videos</div></div></div>
       </div>
 
       <!-- Scroll Down Cue -->
@@ -254,16 +231,17 @@
           </p>
         </div>
 
-        <div id="portfolioTabs" class="segmented-tabs reveal" role="tablist" aria-label="Portfolio categories"></div>
+        <div id="portfolioTabs" class="segmented-tabs reveal" role="group" aria-label="Portfolio categories"></div>
 
         <!-- Overview Panel -->
         <div id="portfolioPanelOverview">
+          <noscript><p>Selected work includes the FocusOS desk clock and companion app, Project Phoenix and <a href="https://sadeepas.github.io/ALL-IN-ONE-TOOLS/">All-in-One Tools</a>. Enable JavaScript for interactive galleries.</p></noscript>
           <div id="portfolioCategories" class="discipline-grid"></div>
 
           <div class="spotlight-block">
             <div class="spotlight-header reveal">
               <span class="mono-label">FEATURED HIGHLIGHTS</span>
-              <button type="button" class="text-link" data-switch-tab="cases">View all 8 case studies →</button>
+              <button type="button" class="text-link" data-switch-tab="cases">View all case studies →</button>
             </div>
             <div id="featuredSpotlight" class="projects-grid"></div>
           </div>
@@ -283,6 +261,7 @@
             </div>
           </div>
           <div id="portfolioSubFilters" class="sub-filters" hidden></div>
+          <p id="resultCount" role="status" class="mono-label"></p>
           <div id="projectsGrid" class="projects-grid"></div>
         </div>
       </div>
@@ -338,9 +317,9 @@
         <div class="bento-about reveal">
           <article class="bento-card bento-story">
             <span class="mono-label">BIOGRAPHY</span>
-            <p id="bio1" class="story-lead">I'm Sadeepa Lakshan, a multidisciplinary creative focused on graphic design, video editing, branding and frontend development.</p>
-            <p id="bio2" class="story-body">I enjoy combining visual storytelling with technology to build work that looks polished, communicates clearly and feels modern.</p>
-            <p id="bio3" class="story-body">My goal is simple: create useful, memorable digital experiences that help ideas stand out.</p>
+            <p id="bio1" class="story-lead">I’m Sadeepa Lakshan. I started with graphic design in 2021 and picked up video editing a year later.</p>
+            <p id="bio2" class="story-body">On Sadeepa Tech, I use both skills to explain the electronics and software I build, from Arduino circuits to web interfaces.</p>
+            <p id="bio3" class="story-body">FocusOS brings those interests together. A physical ESP32 desk clock tracks focus sessions, and its companion app turns them into a study history.</p>
             <blockquote class="story-quote">“Design with intention. Build with curiosity.”</blockquote>
           </article>
 
@@ -402,7 +381,7 @@
       <div class="container">
         <div class="section-header reveal">
           <div>
-            <span class="section-index">06 / PROCESS &amp; FEEDBACK</span>
+            <span class="section-index">06 / PROCESS</span>
             <h2 class="section-title">A clear process from idea to launch.</h2>
           </div>
           <p class="section-desc">
@@ -412,7 +391,7 @@
 
         <div id="clientExperienceGrid" class="process-grid"></div>
 
-        <div id="testimonials" class="testimonials-block">
+        <div hidden id="testimonials" class="testimonials-block">
           <div class="sub-section-label reveal">
             <span class="mono-label">CLIENT FEEDBACK</span>
           </div>
@@ -452,7 +431,7 @@
           <div id="contactSocials" class="contact-socials" aria-label="Connect on social media"></div>
         </div>
 
-        <form id="contactForm" action="https://formspree.io/f/mgavgddj" method="POST" class="contact-form reveal" novalidate>
+        <form id="contactForm" action="https://formspree.io/f/mgavgddj" method="POST" class="contact-form reveal">
           <div class="form-row">
             <label class="form-field">
               <span class="form-label">Name</span>
@@ -464,14 +443,19 @@
             </label>
           </div>
           <label class="form-field">
-            <span class="form-label">Subject</span>
+            <span class="form-label">Service or project type</span>
             <input required name="subject" type="text" placeholder="Project inquiry, thumbnail pack or web build">
           </label>
           <label class="form-field">
-            <span class="form-label">Message</span>
-            <textarea required name="message" rows="5" placeholder="Tell me about your project, goals, scope and ideal timeline..."></textarea>
+            <span class="form-label">Project description</span>
+            <textarea required maxlength="4000" name="message" rows="5" placeholder="Tell me about your project, goals, scope and ideal timeline..."></textarea>
           </label>
-          <button id="contactSubmit" type="submit" class="btn btn-primary btn-full">
+          <div class="form-row">
+              <label class="form-field"><span class="form-label">Budget (optional)</span><input name="budget" maxlength="80" placeholder="Amount and currency"></label>
+              <label class="form-field"><span class="form-label">Timeline (optional)</span><input name="timeline" maxlength="80" placeholder="Ideal launch date"></label>
+            </div>
+            <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" hidden>
+            <button id="contactSubmit" type="submit" class="btn btn-primary btn-full">
             <span>Send Message</span>
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
           </button>
@@ -516,7 +500,6 @@
         <span class="mono-label">RESOURCES</span>
         <a href="media-kit.html">Media Kit</a>
         <a href="CV.pdf" download="Sadeepa-Lakshan-CV.pdf">Download CV</a>
-        <a href="admin.html">Portfolio Studio</a>
         <a href="#contact">Get a Quote</a>
       </div>
 
@@ -604,7 +587,7 @@
       </div>
 
       <div class="modal-hero-img-wrap">
-        <img id="modalImg" class="modal-hero-img" src="" alt="">
+        <img role="button" tabindex="0" id="modalImg" class="modal-hero-img" src="" alt="">
         <span class="modal-zoom-hint">Click image for full screen</span>
       </div>
 
@@ -614,7 +597,8 @@
         <p id="modalDesc" class="modal-desc"></p>
 
         <div class="modal-actions-row">
-          <a id="modalLink" target="_blank" rel="noopener" class="btn btn-primary" hidden></a>
+          <button type="button" id="shareProject" class="btn btn-secondary" hidden>Copy project link</button>
+            <a id="modalLink" target="_blank" rel="noopener" class="btn btn-primary" hidden></a>
           <a id="modalRepoLink" target="_blank" rel="noopener" class="btn btn-secondary" hidden></a>
           <button id="modalQuoteBtn" type="button" class="btn btn-secondary">Inquire about similar work</button>
         </div>

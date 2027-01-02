@@ -42,14 +42,14 @@ const SOCIAL_ICON_MAP = {
 // ==========================================================================
 const defaultData = {
   name: 'Sadeepa Lakshan',
-  title: 'Graphic Designer • Video Editor • Frontend Developer • Creative Visual Artist',
-  tagline: 'I turn ideas into striking visuals, memorable brands and fast, beautiful digital experiences.',
+  title: 'Creative Developer & Visual Designer',
+  tagline: 'I design brand identities, edit videos and build web and mobile apps in Sri Lanka.',
   availability: 'Available for freelance',
   profileImage: 'sadeepa-profile.png',
   bio: [
-    "I'm Sadeepa Lakshan, a multidisciplinary creative focused on graphic design, video editing, branding and frontend development.",
-    'I enjoy combining visual storytelling with technology to build work that looks polished, communicates clearly and feels modern.',
-    'My goal is simple: create useful, memorable digital experiences that help ideas stand out.'
+    "I’m Sadeepa Lakshan. I started with graphic design in 2021 and picked up video editing a year later.",
+    'On Sadeepa Tech, I use both skills to explain the electronics and software I build, from Arduino circuits to web interfaces.',
+    'FocusOS brings those interests together. A physical ESP32 desk clock tracks focus sessions, and its companion app turns them into a study history.'
   ],
   stats: [
     ['Projects', '45+'],
@@ -1049,7 +1049,7 @@ const COMPARISONS = [
     'befor 02 (in thumbnail deisng.jpg',
     'after 02(in thumbnail deisng.png',
     'YouTube thumbnail redesign',
-    'A busy initial layout transformed into a focused, high-CTR thumbnail with stronger hierarchy.'
+    'A busy initial layout transformed into a focused, thumbnail with stronger hierarchy.'
   ],
   [
     'befor 03 (in logo deisng).jpg',
@@ -1097,6 +1097,7 @@ const TESTIMONIALS = [
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (m) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m]));
 const safeHref = (val) => {
   try {
+    if (/^[a-zA-Z0-9_-]+\.webp$/.test(val)) return val;
     const u = new URL(String(val || ''), location.href);
     return ['https:', 'http:', 'mailto:'].includes(u.protocol) ? u.href : '#';
   } catch {
@@ -1110,11 +1111,24 @@ const webpSrc = (src) => {
 };
 
 // Build merged runtime data (preserves edits made in admin.html while syncing updated defaults)
+function validBackup(value) {
+  if (!value || typeof value !== 'object' || !Array.isArray(value.projects)) return false;
+  const text = x => typeof x === 'string' || typeof x === 'number';
+  const fields = ['stats','skills','projects','services','timeline','features','socials'];
+  if (!fields.every(key => value[key] === undefined || (Array.isArray(value[key]) &&
+    value[key].every(row => Array.isArray(row) && row.length >= 2 && row.every(x => x == null || text(x)))))) return false;
+  if (value.bio && (!Array.isArray(value.bio) || !value.bio.every(text))) return false;
+  if (value.contact && (typeof value.contact !== 'object' || !Object.values(value.contact).every(text))) return false;
+  return ['profileImage','name','title','tagline','availability','footer'].every(key =>
+    value[key] === undefined || typeof value[key] === 'string');
+}
+
 function loadRuntimeData() {
   let saved = null;
   try {
     saved = JSON.parse(localStorage.getItem('sadeepaPortfolioData') || 'null');
   } catch {}
+  if (!validBackup(saved)) saved = null;
   const d = saved && typeof saved === 'object'
     ? {
         ...JSON.parse(JSON.stringify(defaultData)),
@@ -1195,6 +1209,158 @@ let viewerIndex = 0;
 const $ = (id) => document.getElementById(id);
 
 // Accessible image helper with automatic WebP -> original fallback
+const previews = new Set([
+  "after 01 (in thumbnail deisng).webp",
+  "after 02(in thumbnail deisng.webp",
+  "ai money earn 2.webp",
+  "ai money earning thumbnail 02.webp",
+  "BANNER DEISNGS (2).webp",
+  "BANNER DEISNGS (3).webp",
+  "befor 04 (in logo deisng).webp",
+  "BOOK  COVER 01.webp",
+  "BOOK  COVER 03.webp",
+  "Business Agency Post(ADVERTICEMENTS 02).webp",
+  "BUSSINES CARD.webp",
+  "CAP DEISNG.webp",
+  "car-photo-04.webp",
+  "car-photo-05.webp",
+  "class adverticement(ADVERTICEMENTS 05.webp",
+  "email-outreach.webp",
+  "epic-cut-trailers-logo.webp",
+  "focus-hw-02.webp",
+  "focus-ui-render.webp",
+  "focus-ui-screens-1.webp",
+  "food flayers (2).webp",
+  "food flayers (3).webp",
+  "food flayers (4).webp",
+  "LOGO DEISNG (1).webp",
+  "LOGO DEISNG (10).webp",
+  "LOGO DEISNG (11).webp",
+  "LOGO DEISNG (13).webp",
+  "main front end web development photo.webp",
+  "MAIN GRAPIC DESING PHOTO.webp",
+  "MAIN VIDEO EDITING SERVISES.webp",
+  "NEW T SHIRT DEISNG 8.webp",
+  "NEW T SHIRT DESING (1).webp",
+  "NEW T SHIRT DESING (2).webp",
+  "NEW T SHIRT DESING (3).webp",
+  "NEW T SHIRT DESING (4).webp",
+  "NEW T SHIRT DESING (5).webp",
+  "NEW T SHIRT DESING (6).webp",
+  "NEW T SHIRT DESING (7).webp",
+  "NEW T SHIRT DESING (8).webp",
+  "photo-02-cattleya-orchid.webp",
+  "photo-05-moth-macro.webp",
+  "photo-07-butterfly-wings.webp",
+  "photo-08-butterfly-macro.webp",
+  "photo-09-grasshopper-macro.webp",
+  "photo-11-bark-mantis.webp",
+  "photo-13-orange-cascade.webp",
+  "photo-14-crimson-chrysanthemum.webp",
+  "photo-15-scarlet-bloom.webp",
+  "photo-16-golden-cosmos.webp",
+  "photo-18-croton-foliage.webp",
+  "photo-19-blue-butterfly-pea.webp",
+  "photo-20-heliconia-exotic.webp",
+  "photo-21-violet-dendrobium.webp",
+  "photo-22-coral-rose.webp",
+  "photo-23-pink-rain-lily.webp",
+  "photo-24-forest-stream.webp",
+  "photo-25-waterfall-cascade.webp",
+  "photo-26-dusk-shoreline.webp",
+  "photo-27-thorana-lights.webp",
+  "photo-28-vesak-lantern.webp",
+  "photo-29-stupa-lotus.webp",
+  "photo-30-kuttam-pokuna.webp",
+  "photo-31-samadhi-statue.webp",
+  "photo-32-emerald-valley.webp",
+  "plumbing and wioring service(ADVERTICEMENTS 03).webp",
+  "sadeepa-profile.webp",
+  "thumbanail consept 5.webp",
+  "thumbnail 02.webp",
+  "thumbnail1.webp",
+  "thumbnail3.webp",
+  "thumbnail4.webp",
+  "thumbnail5.webp",
+  "THUMBNAZIL.webp",
+  "vita-dried-fruits-01.webp",
+  "vita-dried-fruits-02.webp",
+  "vita-dried-fruits-03.webp",
+  "vita-dried-fruits-04.webp",
+  "vita-dried-fruits-09.webp",
+  "vita-dried-fruits-10.webp",
+  "vita-dried-fruits-12.webp",
+  "vita-dried-fruits-13.webp",
+  "vita-dried-fruits-14.webp",
+  "vita-dried-fruits-16.webp",
+  "vita-fruit-powders-01.webp",
+  "vita-fruit-powders-02.webp",
+  "vita-fruit-powders-03.webp",
+  "vita-fruit-powders-04.webp",
+  "vita-fruit-powders-05.webp",
+  "vita-fruit-powders-06.webp",
+  "vita-fruit-powders-07.webp",
+  "vita-fruit-powders-08.webp",
+  "vita-fruit-powders-09.webp",
+  "vita-fruit-powders-10.webp",
+  "vita-fruit-powders-11.webp",
+  "vita-fruit-powders-12.webp",
+  "vita-fruit-powders-13.webp",
+  "vita-fruit-powders-14.webp",
+  "vita-fruit-powders-15.webp",
+  "vita-fruit-powders-16.webp",
+  "vita-fruit-products-01.webp",
+  "vita-fruit-products-02.webp",
+  "vita-fruit-products-03.webp",
+  "vita-fruit-products-04.webp",
+  "vita-fruit-products-10.webp",
+  "vita-fruit-products-13.webp",
+  "vita-fruit-products-15.webp",
+  "vita-fruit-products-16.webp",
+  "vita-green-nutrition-01.webp",
+  "vita-green-nutrition-02.webp",
+  "vita-green-nutrition-03.webp",
+  "vita-green-nutrition-04.webp",
+  "vita-green-nutrition-05.webp",
+  "vita-green-nutrition-11.webp",
+  "vita-green-nutrition-12.webp",
+  "vita-green-nutrition-13.webp",
+  "vita-green-nutrition-15.webp",
+  "vita-green-nutrition-16.webp",
+  "vita-green-nutrition-17.webp",
+  "vita-green-nutrition-18.webp",
+  "vita-green-nutrition-19.webp",
+  "vita-green-nutrition-20.webp",
+  "vita-green-nutrition-21.webp",
+  "vita-organic-beverages-01.webp",
+  "vita-organic-beverages-02.webp",
+  "vita-organic-beverages-03.webp",
+  "vita-organic-beverages-04.webp",
+  "vita-organic-beverages-09.webp",
+  "vita-organic-beverages-11.webp",
+  "vita-organic-beverages-13.webp",
+  "vita-organic-beverages-14.webp",
+  "vita-organic-beverages-15.webp",
+  "vita-organic-beverages-16.webp",
+  "YOUTUBE THUMBNAIL CREATIONS (1).webp",
+  "YOUTUBE THUMBNAIL CREATIONS (10).webp",
+  "YOUTUBE THUMBNAIL CREATIONS (11).webp",
+  "YOUTUBE THUMBNAIL CREATIONS (13).webp",
+  "YOUTUBE THUMBNAIL CREATIONS (14).webp",
+  "YOUTUBE THUMBNAIL CREATIONS (2).webp",
+  "YOUTUBE THUMBNAIL CREATIONS (3).webp",
+  "YOUTUBE THUMBNAIL CREATIONS (4).webp",
+  "YOUTUBE THUMBNAIL CREATIONS (5).webp",
+  "YOUTUBE THUMBNAIL CREATIONS (6).webp",
+  "YOUTUBE THUMBNAIL CREATIONS (7).webp",
+  "YOUTUBE THUMBNAIL CREATIONS (8).webp",
+  "YOUTUBE THUMBNAIL CREATIONS (9).webp"
+]);
+function previewSrc(src) {
+  const file = webpSrc(src);
+  return previews.has(file) ? 'thumbs/' + file : file;
+}
+
 function attachImageFallbacks(root = document) {
   root.querySelectorAll('img[data-fallback]').forEach((img) => {
     if (img.dataset.boundFb) return;
@@ -1283,7 +1449,7 @@ function prefillContact(subject) {
   const sub = form.querySelector('input[name="subject"]');
   const name = form.querySelector('input[name="name"]');
   if (sub) sub.value = subject;
-  $('contact').scrollIntoView({ behavior: 'smooth' });
+  $('contact').scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth' });
   setTimeout(() => name?.focus({ preventScroll: true }), 450);
 }
 
@@ -1379,7 +1545,7 @@ function renderPortfolioTabs() {
   ];
 
   $('portfolioTabs').innerHTML = tabs.map(([id, label, count]) =>
-    `<button type="button" role="tab" aria-selected="${activeTab === id}" class="tab-btn${activeTab === id ? ' active' : ''}" data-tab="${id}">${esc(label)}${count ? `<span class="tab-count">${count}</span>` : ''}</button>`
+    `<button type="button" aria-pressed="${activeTab === id}" class="tab-btn${activeTab === id ? ' active' : ''}" data-tab="${id}">${esc(label)}${count ? `<span class="tab-count">${count}</span>` : ''}</button>`
   ).join('');
 }
 
@@ -1391,7 +1557,7 @@ function renderProjectCard(project, index) {
   return `
     <article class="project-card reveal" tabindex="0" role="button" data-open-project="${index}">
       <div class="project-media">
-        <img loading="lazy" src="${esc(webpSrc(cover))}" data-fallback="${esc(cover)}" alt="${esc(title)}">
+        <img loading="lazy" src="${esc(previewSrc(cover))}" data-fallback="${esc(cover)}" alt="${esc(title)}">
         <span class="media-badge">${esc(cat)}</span>
         ${priceBadge}
       </div>
@@ -1400,7 +1566,7 @@ function renderProjectCard(project, index) {
         <p class="project-desc">${esc(shortDesc)}</p>
         <div class="project-footer">
           <div class="tag-row">${tags}</div>
-          <span class="card-cta-inline">View →</span>
+          <span class="card-cta-inline">View details →</span>
         </div>
       </div>
     </article>`;
@@ -1410,7 +1576,7 @@ function renderOverview() {
   $('portfolioCategories').innerHTML = PORTFOLIO_CATEGORIES.map((c) => `
     <button type="button" class="discipline-card reveal" data-switch-tab="${c.id}">
       <div class="discipline-media">
-        <img loading="lazy" src="${esc(webpSrc(c.image))}" data-fallback="${esc(c.image)}" alt="${esc(c.title)} portfolio">
+        <img loading="lazy" src="${esc(previewSrc(c.image))}" data-fallback="${esc(c.image)}" alt="${esc(c.title)} portfolio">
         <span class="media-badge">${esc(c.stat)}</span>
       </div>
       <div class="discipline-body">
@@ -1424,7 +1590,7 @@ function renderOverview() {
     'ESP32 Smart Car & Project Phoenix (2WD)',
     'FocusOS / Focus Master Hardware Clock',
     'FocusOS 15.0 — Companion Mobile App',
-    'Ultra-Modern Glassmorphism Blogger Template',
+    'Sadeepa Tech — YouTube Channel',
     'All-in-One Tools',
     'Modern Minimalist & Luxury Brand Identity Suite'
   ];
@@ -1450,7 +1616,7 @@ function renderGraphicCollections(query = '') {
   $('projectsGrid').innerHTML = matches.map(({ col, idx }) => `
     <article class="project-card reveal" tabindex="0" role="button" data-open-collection="${idx}">
       <div class="project-media">
-        <img loading="lazy" src="${esc(webpSrc(col.images[0]))}" data-fallback="${esc(col.images[0])}" alt="${esc(col.title)} sample">
+        <img loading="lazy" src="${esc(previewSrc(col.images[0]))}" data-fallback="${esc(col.images[0])}" alt="${esc(col.title)} sample">
         <span class="media-badge">${col.images.length} image${col.images.length > 1 ? 's' : ''}</span>
         <span class="media-badge media-badge-price">${esc(col.tag)}</span>
       </div>
@@ -1481,7 +1647,7 @@ function renderPhotographyCollections(query = '') {
   $('projectsGrid').innerHTML = matches.map(({ col, idx }) => `
     <article class="project-card reveal" tabindex="0" role="button" data-open-photo-collection="${idx}">
       <div class="project-media">
-        <img loading="lazy" src="${esc(webpSrc(col.images[0]))}" data-fallback="${esc(col.images[0])}" alt="${esc(col.title)} sample">
+        <img loading="lazy" src="${esc(previewSrc(col.images[0]))}" data-fallback="${esc(col.images[0])}" alt="${esc(col.title)} sample">
         <span class="media-badge">${col.images.length} photo${col.images.length > 1 ? 's' : ''}</span>
         <span class="media-badge media-badge-price">${esc(col.tag)}</span>
       </div>
@@ -1504,7 +1670,7 @@ function renderHobbies() {
   grid.innerHTML = HOBBIES_CARDS.map((h) => `
     <button type="button" class="hobby-card reveal" data-switch-tab="${esc(h.tab)}">
       <div class="hobby-media">
-        <img loading="lazy" src="${esc(webpSrc(h.image))}" data-fallback="${esc(h.image)}" alt="${esc(h.title)}">
+        <img loading="lazy" src="${esc(previewSrc(h.image))}" data-fallback="${esc(h.image)}" alt="${esc(h.title)}">
         <div class="hobby-badges">
           <span class="hobby-badge">${esc(h.badgeLeft)}</span>
           <span class="hobby-badge hobby-badge-accent">${esc(h.badgeRight)}</span>
@@ -1522,6 +1688,17 @@ function renderHobbies() {
       </div>
     </button>`).join('');
   attachImageFallbacks(grid);
+}
+
+function filterProjects() {
+  const query = $('portfolioSearch').value.trim().toLowerCase();
+  const cards = [...$('projectsGrid').querySelectorAll('[data-open-project]')];
+  for (const card of cards) {
+    const project = data.projects[card.dataset.openProject];
+    card.hidden = !project.slice(0, 4).join(' ').toLowerCase().includes(query);
+  }
+  const count = cards.filter(card => !card.hidden).length;
+  $('resultCount').textContent = count ? count + (count === 1 ? ' project' : ' projects') : 'No matches. Try a different title or tool.';
 }
 
 function renderCaseStudies() {
@@ -1616,6 +1793,12 @@ function switchPortfolioTab(tabId, scrollToSection = false) {
       $('projectsGrid').innerHTML = items.map(({ p, idx }) => renderProjectCard(p, idx)).join('');
       attachImageFallbacks($('projectsGrid'));
     }
+    if (!['graphic','photography'].includes(tabId)) {
+      searchWrap.hidden = false;
+      searchInput.value = '';
+      searchInput.placeholder = 'Search by project or tool…';
+      filterProjects();
+    } else $('resultCount').textContent = '';
     observeReveals(view);
   }
 
@@ -1624,7 +1807,7 @@ function switchPortfolioTab(tabId, scrollToSection = false) {
   }
 
   if (scrollToSection) {
-    $('projects').scrollIntoView({ behavior: 'smooth' });
+    $('projects').scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth' });
   }
 }
 
@@ -1632,9 +1815,9 @@ function renderComparisons() {
   $('comparisonGallery').innerHTML = COMPARISONS.map(([before, after, title, caption], idx) => `
     <article class="compare-card reveal">
       <div class="compare-frame" style="--pos:52%">
-        <img class="compare-before" loading="lazy" src="${esc(webpSrc(before))}" data-fallback="${esc(before)}" alt="${esc(title)} before editing">
+        <img class="compare-before" loading="lazy" src="${esc(previewSrc(before))}" data-fallback="${esc(before)}" alt="${esc(title)} before editing">
         <div class="compare-after-wrap">
-          <img loading="lazy" src="${esc(webpSrc(after))}" data-fallback="${esc(after)}" alt="${esc(title)} final design">
+          <img loading="lazy" src="${esc(previewSrc(after))}" data-fallback="${esc(after)}" alt="${esc(title)} final design">
         </div>
         <span class="compare-tag compare-tag-after">AFTER</span>
         <span class="compare-tag compare-tag-before">BEFORE</span>
@@ -1658,20 +1841,17 @@ function renderComparisons() {
 
 function renderSkillsAndFeatures() {
   const iconMap = { palette: ICONS.palette, video: ICONS.video, code: ICONS.code, rocket: ICONS.rocket };
-  $('skillsGrid').innerHTML = data.skills.map(([name, tools, pct, iconKey]) => {
+  $('skillsGrid').innerHTML = data.skills.map(([name, tools, , iconKey]) => {
     const extras = SKILL_EXTRAS[name] || [];
     const isGraphic = name === 'Graphic Design';
     const actionLabel = isGraphic ? `Explore ${GRAPHIC_COLLECTIONS.length} services →` : 'View projects →';
-    const clamped = Math.max(0, Math.min(100, Number(pct) || 0));
     return `
       <button type="button" class="skill-card reveal" data-skill="${esc(name)}">
         <div class="skill-top">
           <span class="skill-icon-box">${iconMap[iconKey] || ICONS.palette}</span>
-          <span class="skill-pct">${clamped}%</span>
         </div>
         <h3 class="skill-name">${esc(name)}</h3>
         <p class="skill-tools">${esc(tools)}</p>
-        <div class="skill-bar"><span style="width:${clamped}%"></span></div>
         <div class="skill-chips">${extras.map((item) => `<span class="skill-chip">${esc(item)}</span>`).join('')}</div>
         <span class="card-cta">${actionLabel}</span>
       </button>`;
@@ -1690,14 +1870,14 @@ function renderServicesAndPackages() {
     <article class="service-row reveal">
       <span class="service-num">${String(i + 1).padStart(2, '0')}</span>
       <h3 class="service-name">${esc(title)}</h3>
-      <p class="service-desc">${esc(desc)}</p>
+      <p class="service-desc">${esc(desc)} <button type="button" class="text-link" data-switch-tab="${/web/i.test(title) ? 'frontend' : /video/i.test(title) ? 'video' : 'graphic'}">See examples →</button></p>
       <button type="button" class="service-cta" data-quote="${esc(`Inquiry: ${title}`)}">Get Quote →</button>
     </article>`).join('');
 
   $('packagesGrid').innerHTML = PACKAGES.map(([title, desc, price, featured]) => `
     <article class="package-card reveal${featured ? ' featured' : ''}">
-      ${featured ? '<span class="package-badge">MOST REQUESTED</span>' : ''}
-      <span class="mono-label">STARTING AT</span>
+      ${featured ? '<span class="package-badge">VIDEO</span>' : ''}
+      <span class="mono-label">STARTING PRICE · USD</span>
       <div class="package-price">${esc(price)}</div>
       <h3 class="package-title">${esc(title)}</h3>
       <p class="package-desc">${esc(desc)}</p>
@@ -1787,12 +1967,13 @@ function setModalGallery(items) {
   viewerList = items;
   $('modalGallery').innerHTML = items.map((item, idx) => `
     <button type="button" class="gallery-tile" data-open-lightbox="${idx}" aria-label="View ${esc(item.alt)} full screen">
-      <img loading="lazy" src="${esc(webpSrc(item.raw))}" data-fallback="${esc(item.raw)}" alt="${esc(item.alt)}">
+      <img loading="lazy" src="${esc(previewSrc(item.raw))}" data-fallback="${esc(item.raw)}" alt="${esc(item.alt)}">
     </button>`).join('');
   attachImageFallbacks($('modalGallery'));
 }
 
 function openCollectionModal(index, trigger, sourceList = GRAPHIC_COLLECTIONS, categoryPrefix = 'GRAPHIC DESIGN') {
+  $('shareProject').hidden = true;
   const col = sourceList[index];
   if (!col) return;
   document.title = `${col.title} | Sadeepa Lakshan`;
@@ -1830,7 +2011,17 @@ function openCollectionModal(index, trigger, sourceList = GRAPHIC_COLLECTIONS, c
   openDialog($('modal'), trigger, $('closeModal'));
 }
 
+const projectSlug = title => title.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+
 function openProjectModal(index, trigger) {
+  $('shareProject').hidden = false;
+  $('shareProject').onclick = async () => {
+    const url = new URL(location.href);
+    url.hash = 'projects';
+    url.searchParams.set('work', projectSlug(data.projects[index][0]));
+    try { await navigator.clipboard.writeText(url.href); showToast('Project link copied'); }
+    catch { window.prompt('Copy this project link', url.href); }
+  };
   const p = data.projects[index];
   if (!p) return;
   const [title, shortDesc, cat, tools, cover, fullDesc, galleryStr, url] = p;
@@ -2078,7 +2269,7 @@ function animateStatNumber(el, delayMs = 0) {
   }, delayMs);
 }
 
-let triggerHeroCounters = () => {};
+
 
 function initCounters() {
   const statsStrip = $('stats');
@@ -2091,7 +2282,7 @@ function initCounters() {
     numbers.forEach((el, idx) => animateStatNumber(el, 280 + idx * 95));
   };
 
-  triggerHeroCounters = run;
+
 
   const obs = new IntersectionObserver((entries) => {
     entries.forEach((entry) => {
@@ -2219,6 +2410,15 @@ function bindEvents() {
     document.body.style.overflow = '';
   }));
 
+  document.addEventListener('keydown', e => {
+    if (e.key !== 'Escape') return;
+    if (!mobileNav.hidden) { menuBtn.click(); menuBtn.focus(); }
+    if (!quickMenu.hidden) { hireBtn.click(); hireBtn.focus(); }
+  });
+  $('modalImg').addEventListener('keydown', e => {
+    if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); e.currentTarget.click(); }
+  });
+
   // Quick contact FAB
   const quickMenu = $('quickContactMenu');
   const hireBtn = $('hireMeBtn');
@@ -2236,14 +2436,14 @@ function bindEvents() {
   });
 
   // Scroll Up & Down controls
-  $('topBtn').addEventListener('click', () => scrollTo({ top: 0, behavior: 'smooth' }));
+  $('topBtn').addEventListener('click', () => scrollTo({ top: 0, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth' }));
   $('downBtn')?.addEventListener('click', () => {
     const targets = [...document.querySelectorAll('main > section[id], footer')];
     const next = targets.find((el) => el.getBoundingClientRect().top > 110);
     if (next) {
-      next.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      next.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth', block: 'start' });
     } else {
-      scrollTo({ top: document.documentElement.scrollHeight - innerHeight, behavior: 'smooth' });
+      scrollTo({ top: document.documentElement.scrollHeight - innerHeight, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth' });
     }
   });
 
@@ -2251,6 +2451,7 @@ function bindEvents() {
   $('portfolioSearch').addEventListener('input', (e) => {
     if (activeTab === 'graphic') renderGraphicCollections(e.target.value);
     else if (activeTab === 'photography') renderPhotographyCollections(e.target.value);
+    else filterProjects();
   });
   $('portfolioBackBtn').addEventListener('click', () => switchPortfolioTab('overview'));
 
@@ -2265,7 +2466,7 @@ function bindEvents() {
   // Event delegation for dynamic interactive cards/buttons
   document.addEventListener('click', (e) => {
     const tabBtn = e.target.closest('[data-tab]');
-    if (tabBtn) { switchPortfolioTab(tabBtn.dataset.tab); return; }
+    if (tabBtn) { switchPortfolioTab(tabBtn.dataset.tab); $('portfolioTabs').querySelector('[aria-pressed=true]').focus({preventScroll:true}); return; }
 
     const switchBtn = e.target.closest('[data-switch-tab]');
     if (switchBtn) { switchPortfolioTab(switchBtn.dataset.switchTab, true); return; }
@@ -2274,6 +2475,7 @@ function bindEvents() {
     if (caseFilter) {
       activeCaseFilter = caseFilter.dataset.caseFilter;
       renderCaseStudies();
+      filterProjects();
       return;
     }
 
@@ -2367,6 +2569,7 @@ function bindEvents() {
   form.addEventListener('submit', async (e) => {
     e.preventDefault();
     if (!form.checkValidity()) { form.reportValidity(); return; }
+    if (form.elements._gotcha.value) return;
     const submit = $('contactSubmit');
     const status = $('contactStatus');
     submit.disabled = true;
@@ -2374,15 +2577,16 @@ function bindEvents() {
     status.textContent = 'Sending message…';
     try {
       const res = await fetch(form.action, {
+        signal: window.AbortSignal?.timeout?.(20000),
         method: 'POST',
         body: new FormData(form),
         headers: { Accept: 'application/json' }
       });
-      if (!res.ok) throw new Error('Request failed');
+      if (!res.ok || res.redirected || (await res.json()).ok === false) throw new Error('Request failed');
       form.reset();
       status.style.color = 'var(--success)';
-      status.textContent = 'Thank you — your message was sent successfully.';
-      showToast('Message sent!');
+      status.textContent = 'Thank you. Formspree accepted your inquiry.';
+      showToast('Inquiry accepted');
     } catch {
       status.style.color = 'var(--error)';
       status.textContent = 'Unable to send right now. Please message via WhatsApp or email directly.';
@@ -2395,70 +2599,6 @@ function bindEvents() {
 // ==========================================================================
 // Initialize
 // ==========================================================================
-function initPreloader() {
-  const preloader = $('sitePreloader');
-  const revealHome = () => {
-    document.body.classList.remove('is-loading');
-    requestAnimationFrame(() => {
-      document.body.classList.add('hero-ready');
-      triggerHeroCounters();
-    });
-  };
-
-  if (!preloader) {
-    revealHome();
-    return;
-  }
-  const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  if (reduceMotion) {
-    preloader.hidden = true;
-    revealHome();
-    return;
-  }
-
-  const pctEl = $('preloaderPct');
-  const fillEl = $('preloaderFill');
-  const start = performance.now();
-  const minDuration = 820;
-  let pageLoaded = document.readyState === 'complete';
-  let finished = false;
-
-  if (!pageLoaded) {
-    addEventListener('load', () => { pageLoaded = true; }, { once: true });
-  }
-
-  const finish = () => {
-    if (finished) return;
-    finished = true;
-    if (pctEl) pctEl.textContent = '100%';
-    if (fillEl) fillEl.style.width = '100%';
-    setTimeout(() => {
-      preloader.classList.add('preloader-exit');
-      revealHome();
-      setTimeout(() => { preloader.hidden = true; }, 580);
-    }, 140);
-  };
-
-  const tick = (now) => {
-    if (finished) return;
-    const elapsed = now - start;
-    const timeRatio = Math.min(1, elapsed / minDuration);
-    const cap = pageLoaded ? 100 : 92;
-    const val = Math.min(cap, Math.round(timeRatio * cap));
-    if (pctEl) pctEl.textContent = `${String(val).padStart(2, '0')}%`;
-    if (fillEl) fillEl.style.width = `${val}%`;
-
-    if (pageLoaded && elapsed >= minDuration) {
-      finish();
-    } else if (elapsed > 3200) {
-      finish();
-    } else {
-      requestAnimationFrame(tick);
-    }
-  };
-  requestAnimationFrame(tick);
-}
-
 function init() {
   $('footerYear').textContent = new Date().getFullYear();
   applyTheme(document.documentElement.classList.contains('light') ? 'light' : 'dark', false);
@@ -2478,10 +2618,18 @@ function init() {
   attachImageFallbacks(document);
 
   bindEvents();
+  const work = new URLSearchParams(location.search).get('work');
+  const index = data.projects.findIndex(p => projectSlug(p[0]) === work);
+  if (index >= 0) {
+    openProjectModal(index, $('portfolioTabs').querySelector('button'));
+    const clean = new URL(location.href);
+    clean.searchParams.delete('work');
+    history.replaceState(null, '', clean);
+  }
   initScrollEffects();
   observeReveals();
   initCounters();
-  initPreloader();
+
 }
 
 init();
