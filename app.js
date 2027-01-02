@@ -894,8 +894,8 @@ public:
 
 const GRAPHIC_COLLECTIONS = [
   {
-    title: 'Product Packaging — Dehydrated & Dried Fruits',
-    tag: 'Product Design',
+    title: 'Dehydrated & Dried Fruits',
+    tag: 'Product Packaging Design',
     description: 'MCS Vita Nature stand-up pouch packaging, promotional hero banners and product visuals for sun-dried Mango, Banana, Papaya and Pineapple slices.',
     images: [
       'vita-dried-fruits-01.webp', 'vita-dried-fruits-02.webp', 'vita-dried-fruits-03.webp', 'vita-dried-fruits-04.webp',
@@ -905,8 +905,8 @@ const GRAPHIC_COLLECTIONS = [
     ]
   },
   {
-    title: 'Product Packaging — Green Nutrition & Herbal Powders',
-    tag: 'Product Design',
+    title: 'Green Nutrition & Herbal Powders',
+    tag: 'Product Packaging Design',
     description: 'MCS Vita Nature botanical pouch packaging, widescreen banners and floating ingredient visuals for Moringa, Gotukola, Curry Leaf and green nutrition blends.',
     images: [
       'vita-green-nutrition-01.webp', 'vita-green-nutrition-02.webp', 'vita-green-nutrition-03.webp', 'vita-green-nutrition-04.webp',
@@ -918,8 +918,8 @@ const GRAPHIC_COLLECTIONS = [
     ]
   },
   {
-    title: 'Product Packaging — Natural Fruit Powders',
-    tag: 'Product Design',
+    title: 'Natural Fruit Powders',
+    tag: 'Product Packaging Design',
     description: 'MCS Vita Nature pouch packaging designs, showcase banners and product visuals for natural Mango, Banana, Papaya and Pineapple fruit powders.',
     images: [
       'vita-fruit-powders-01.webp', 'vita-fruit-powders-02.webp', 'vita-fruit-powders-03.webp', 'vita-fruit-powders-04.webp',
@@ -929,8 +929,8 @@ const GRAPHIC_COLLECTIONS = [
     ]
   },
   {
-    title: 'Product Packaging — Fresh Fruit Pieces',
-    tag: 'Product Design',
+    title: 'Fresh Fruit Pieces',
+    tag: 'Product Packaging Design',
     description: 'MCS Vita Nature retail pouch packaging, display banners and fresh-cut fruit visuals for Mango, Banana, Papaya and Pineapple pieces.',
     images: [
       'vita-fruit-products-01.webp', 'vita-fruit-products-02.webp', 'vita-fruit-products-03.webp', 'vita-fruit-products-04.webp',
@@ -940,8 +940,8 @@ const GRAPHIC_COLLECTIONS = [
     ]
   },
   {
-    title: 'Product Packaging — Natural & Organic Beverages',
-    tag: 'Product Design',
+    title: 'Natural & Organic Beverages',
+    tag: 'Product Packaging Design',
     description: 'MCS Vita Nature glass bottle label designs, hero banners and splash visuals for 100% pure Mango, Banana, Papaya and Pineapple juices.',
     images: [
       'vita-organic-beverages-01.webp', 'vita-organic-beverages-02.webp', 'vita-organic-beverages-03.webp', 'vita-organic-beverages-04.webp',
@@ -1602,10 +1602,26 @@ function renderOverview() {
   attachImageFallbacks($('portfolioPanelOverview'));
 }
 
+const packaging = GRAPHIC_COLLECTIONS.filter(col => col.tag === 'Product Packaging Design');
+let packagingOpen = false;
+
+function showPackaging(open) {
+  packagingOpen = open;
+  $('portfolioViewHeader').innerHTML = open
+    ? '<h3>Product Packaging Design</h3><p>MCS Vita Nature · Pouch designs, bottle labels and promotional visuals</p>'
+    : '<h3>Graphic Design Collections</h3><p>Choose a collection to explore the work.</p>';
+  $('portfolioBackBtn').textContent = open ? '← Graphic Design' : '← All areas';
+  $('portfolioSearch').placeholder = open ? 'Search packaging galleries…' : 'Search all design galleries…';
+  $('portfolioSearch').value = '';
+  renderGraphicCollections();
+}
+
 function renderGraphicCollections(query = '') {
   const q = String(query || '').trim().toLowerCase();
+  const grouped = !packagingOpen && !q;
   const matches = GRAPHIC_COLLECTIONS
     .map((col, idx) => ({ col, idx }))
+    .filter(({ col }) => packagingOpen ? packaging.includes(col) : !grouped || !packaging.includes(col))
     .filter(({ col }) => !q || `${col.title} ${col.tag} ${col.description}`.toLowerCase().includes(q));
 
   if (!matches.length) {
@@ -1613,12 +1629,25 @@ function renderGraphicCollections(query = '') {
     return;
   }
 
-  $('projectsGrid').innerHTML = matches.map(({ col, idx }) => `
+  const cover = packaging[0].images[0];
+  const groupCard = grouped ? `
+    <article class="project-card reveal" tabindex="0" role="button" data-packaging>
+      <div class="project-media">
+        <img loading="lazy" src="${esc(previewSrc(cover))}" data-fallback="${esc(cover)}" alt="MCS Vita Nature fruit packaging">
+        <span class="media-badge">${packaging.length} galleries · ${packaging.reduce((sum, col) => sum + col.images.length, 0)} images</span>
+      </div>
+      <div class="project-body">
+        <h3 class="project-title">Product Packaging Design</h3>
+        <p class="project-desc">MCS Vita Nature packaging for dried fruits, herbal blends, fruit powders, fresh fruit and beverages.</p>
+        <div class="project-footer"><span class="tag">MCS Vita Nature</span><span class="card-cta-inline">Explore galleries →</span></div>
+      </div>
+    </article>` : '';
+  $('projectsGrid').innerHTML = groupCard + matches.map(({ col, idx }) => `
     <article class="project-card reveal" tabindex="0" role="button" data-open-collection="${idx}">
       <div class="project-media">
         <img loading="lazy" src="${esc(previewSrc(col.images[0]))}" data-fallback="${esc(col.images[0])}" alt="${esc(col.title)} sample">
         <span class="media-badge">${col.images.length} image${col.images.length > 1 ? 's' : ''}</span>
-        <span class="media-badge media-badge-price">${esc(col.tag)}</span>
+        ${packaging.includes(col) ? '' : '<span class="media-badge media-badge-price">' + esc(col.tag) + '</span>'}
       </div>
       <div class="project-body">
         <h3 class="project-title">${esc(col.title)}</h3>
@@ -1731,6 +1760,8 @@ function renderCaseStudies() {
 
 function switchPortfolioTab(tabId, scrollToSection = false) {
   activeTab = tabId;
+  packagingOpen = false;
+  $('portfolioBackBtn').textContent = '← All areas';
   renderPortfolioTabs();
 
   const overview = $('portfolioPanelOverview');
@@ -1749,11 +1780,8 @@ function switchPortfolioTab(tabId, scrollToSection = false) {
     subFilters.hidden = true;
 
     if (tabId === 'graphic') {
-      $('portfolioViewHeader').innerHTML = '<h3>Graphic Design Collections</h3><p>Click any category to browse every image in full resolution.</p>';
       searchWrap.hidden = false;
-      searchInput.placeholder = 'Search collections (e.g. Logo, Thumbnail, T-Shirt)...';
-      searchInput.value = '';
-      renderGraphicCollections('');
+      showPackaging(false);
     } else if (tabId === 'photography') {
       $('portfolioViewHeader').innerHTML = '<h3>Photography Project (Personal Hobby)</h3><p>Captured purely as a hobby — not offered as a commercial service. Click any gallery to inspect in full screen.</p>';
       searchWrap.hidden = false;
@@ -2453,7 +2481,11 @@ function bindEvents() {
     else if (activeTab === 'photography') renderPhotographyCollections(e.target.value);
     else filterProjects();
   });
-  $('portfolioBackBtn').addEventListener('click', () => switchPortfolioTab('overview'));
+  $('portfolioBackBtn').addEventListener('click', () => {
+    if (!packagingOpen) return switchPortfolioTab('overview');
+    showPackaging(false);
+    $('projectsGrid').querySelector('[data-packaging]').focus();
+  });
 
   $('copyCodeBtn')?.addEventListener('click', () => {
     const txt = $('modalCodeText')?.textContent || '';
@@ -2479,6 +2511,12 @@ function bindEvents() {
       return;
     }
 
+    if (e.target.closest('[data-packaging]')) {
+      showPackaging(true);
+      $('portfolioBackBtn').focus({ preventScroll: true });
+      $('portfolioViewHeader').scrollIntoView({ block: 'start' });
+      return;
+    }
     const colCard = e.target.closest('[data-open-collection]');
     if (colCard) { openCollectionModal(Number(colCard.dataset.openCollection), colCard, GRAPHIC_COLLECTIONS, 'GRAPHIC DESIGN'); return; }
 
@@ -2515,7 +2553,7 @@ function bindEvents() {
 
   // Keyboard activation for clickable cards
   document.addEventListener('keydown', (e) => {
-    if ((e.key === 'Enter' || e.key === ' ') && e.target.matches('[data-open-project],[data-open-collection],[data-open-photo-collection]')) {
+    if ((e.key === 'Enter' || e.key === ' ') && e.target.matches('[data-packaging],[data-open-project],[data-open-collection],[data-open-photo-collection]')) {
       e.preventDefault();
       e.target.click();
       return;
